@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -511,266 +512,7 @@ body::before {
   from { transform: rotate(-.7deg) translateY(-2px); }
   to { transform: rotate(.7deg) translateY(3px); }
 }
-<section class="gallery" id="gallery">
-  <div class="section-label">THE BEAUTIFUL MEMORIES</div>
-  <h2>TEAM AVNIT</h2>
-  <p class="gallery-sub">MOMENTS • SMILES • MEMORIES • TOGETHERNESS</p>
 
-  <div class="wall">
-
-    <svg class="garland" viewBox="0 0 1100 100" preserveAspectRatio="none">
-      <path d="M0 10 Q275 100 550 35 T1100 10"/>
-      <circle class="mini-bulb" cx="100" cy="39" r="6" fill="#e8c36a" color="#e8c36a"/>
-      <circle class="mini-bulb" cx="230" cy="65" r="6" fill="#a83245" color="#a83245"/>
-      <circle class="mini-bulb" cx="360" cy="77" r="6" fill="#36bd76" color="#36bd76"/>
-      <circle class="mini-bulb" cx="490" cy="53" r="6" fill="#e8c36a" color="#e8c36a"/>
-      <circle class="mini-bulb" cx="620" cy="25" r="6" fill="#a83245" color="#a83245"/>
-      <circle class="mini-bulb" cx="750" cy="19" r="6" fill="#36bd76" color="#36bd76"/>
-      <circle class="mini-bulb" cx="880" cy="23" r="6" fill="#e8c36a" color="#e8c36a"/>
-      <circle class="mini-bulb" cx="1010" cy="15" r="6" fill="#a83245" color="#a83245"/>
-    </svg>
-
-    <div class="group-photo-card">
-      <img
-        src="Screenshot%202026-12-25%20170120.webp"
-        alt="Our Team Group Photo"
-        loading="eager"
-      >
-      <div class="group-caption">Our Team • Our Memories ❤️</div>
-    </div>
-
-    <div class="photo-grid">
-      <div class="photo-card">
-        <div class="hanger"></div><div class="clip"></div>
-        <img src="WhatsApp%20Image%202026-12-25%20at%2010.43.20%20AM.jpeg" alt="Memory one" loading="lazy">
-        <div class="caption">A beautiful moment ✨</div>
-      </div>
-
-      <div class="photo-card">
-        <div class="hanger"></div><div class="clip"></div>
-        <img src="WhatsApp%20Image%202026-12-25%20at%2010.43.21%20AM.jpeg" alt="Memory two" loading="lazy">
-        <div class="caption">Moments to remember ❤️</div>
-      </div>
-
-      <div class="photo-card">
-        <div class="hanger"></div><div class="clip"></div>
-        <img src="pic%202.jpeg" alt="Memory three" loading="lazy">
-        <div class="caption">Together is special 🎄</div>
-      </div>
-
-      <div class="photo-card">
-        <div class="hanger"></div><div class="clip"></div>
-        <img src="pic%203.jpeg" alt="Memory four" loading="lazy">
-        <div class="caption">Memories forever 👑</div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="final-message">Keep Smiling, Keep Inspiring! 👑</div>
-</section>
-
-<footer>MADE WITH ❤️ & RESPECT</footer>
-
-<!-- AUDIO FILES -->
-
-<audio id="birthdayMusic"
-src="HAPPY BIRTHDAY TO YOU  PIANO INSTRUMENTAL  BEST HAPPY BITHDAY MUSIC 2021 - Benote (1).mp3"
-preload="auto" loop></audio>
-
-<audio id="finaleSound"
-src="fixtheaudio-fireworks-finale-blast-250791.mp3"
-preload="auto"></audio>
-
-<audio id="whistleSound"
-src="alex_jauk-firework-whistle-190306.mp3"
-preload="auto"></audio>
-
-<audio id="explosionSound"
-src="alex_jauk-firework-explosion-with-echo-147321.mp3"
-preload="auto"></audio>
-
-<script>
-
-/* SNOW */
-
-const snowContainer = document.getElementById("snow");
-
-for (let i = 0; i < 45; i++) {
-  const snow = document.createElement("div");
-  snow.className = "snowflake";
-  snow.textContent = "❄";
-  snow.style.left = Math.random() * 100 + "%";
-  snow.style.fontSize = (8 + Math.random() * 12) + "px";
-  snow.style.animationDuration = (7 + Math.random() * 12) + "s";
-  snow.style.animationDelay = (-Math.random() * 15) + "s";
-  snowContainer.appendChild(snow);
-}
-
-/* AUDIO */
-
-const music = document.getElementById("birthdayMusic");
-const finaleSound = document.getElementById("finaleSound");
-const whistleSound = document.getElementById("whistleSound");
-const explosionSound = document.getElementById("explosionSound");
-
-function playSound(audio, volume = 1) {
-  try {
-    audio.volume = volume;
-    audio.currentTime = 0;
-    const promise = audio.play();
-    if (promise && promise.catch) {
-      promise.catch(error => console.warn("Audio playback issue:", error));
-    }
-  } catch (error) {
-    console.warn(error);
-  }
-}
-
-function stopSound(audio) {
-  audio.pause();
-  audio.currentTime = 0;
-}
-
-/* FIREWORKS */
-
-const canvas = document.getElementById("fireworks");
-const ctx = canvas.getContext("2d");
-
-let w = 0, h = 0;
-let particles = [], rockets = [];
-let fireworksRunning = false;
-let rocketTimer, fireworksTimer, raf;
-let lastBoom = 0;
-
-function resizeCanvas() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  w = window.innerWidth;
-  h = window.innerHeight;
-  canvas.width = w * dpr;
-  canvas.height = h * dpr;
-  canvas.style.width = w + "px";
-  canvas.style.height = h + "px";
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-
-resizeCanvas();
-window.addEventListener("resize", resizeCanvas);
-
-function launchRocket() {
-  if (!fireworksRunning) return;
-
-  rockets.push({
-    x: Math.random() * w,
-    y: h + 10,
-    target: 80 + Math.random() * h * .48,
-    speed: 5 + Math.random() * 3,
-    hue: [42, 48, 5, 350, 120, 190][Math.floor(Math.random() * 6)]
-  });
-
-  if (Math.random() > .35) playSound(whistleSound, .35);
-}
-
-function explode(x, y, hue) {
-  for (let i = 0; i < 80; i++) {
-    const a = Math.random() * Math.PI * 2;
-    const s = 1.2 + Math.random() * 5;
-
-    particles.push({
-      x, y,
-      vx: Math.cos(a) * s,
-      vy: Math.sin(a) * s,
-      life: 1,
-      decay: .008 + Math.random() * .014,
-      size: 1.5 + Math.random() * 2.5,
-      hue
-    });
-  }
-
-  if (Date.now() - lastBoom > 500) {
-    playSound(explosionSound, .5);
-    lastBoom = Date.now();
-  }
-}
-
-function animateFireworks() {
-  if (!fireworksRunning) return;
-
-  ctx.clearRect(0, 0, w, h);
-
-  for (let i = rockets.length - 1; i >= 0; i--) {
-    const r = rockets[i];
-    r.y -= r.speed;
-
-    ctx.beginPath();
-    ctx.arc(r.x, r.y, 2, 0, Math.PI * 2);
-    ctx.fillStyle = "#ffe5a1";
-    ctx.shadowBlur = 12;
-    ctx.shadowColor = "#ffcc55";
-    ctx.fill();
-    ctx.shadowBlur = 0;
-
-    if (r.y <= r.target) {
-      explode(r.x, r.y, r.hue);
-      rockets.splice(i, 1);
-    }
-  }
-
-  for (let i = particles.length - 1; i >= 0; i--) {
-    const p = particles[i];
-
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vy += .035;
-    p.vx *= .99;
-    p.vy *= .99;
-    p.life -= p.decay;
-
-    if (p.life <= 0) {
-      particles.splice(i, 1);
-      continue;
-    }
-
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-    ctx.fillStyle = `hsla(${p.hue},100%,65%,${p.life})`;
-    ctx.shadowBlur = 10;
-    ctx.shadowColor = `hsl(${p.hue},100%,65%)`;
-    ctx.fill();
-    ctx.shadowBlur = 0;
-  }
-
-  raf = requestAnimationFrame(animateFireworks);
-}
-
-function startFinale() {
-  fireworksRunning = true;
-  playSound(finaleSound, .65);
-  launchRocket();
-  rocketTimer = setInterval(launchRocket, 380);
-  raf = requestAnimationFrame(animateFireworks);
-  fireworksTimer = setTimeout(stopFinale, 5000);
-}
-
-function stopFinale() {
-  fireworksRunning = false;
-  clearInterval(rocketTimer);
-  clearTimeout(fireworksTimer);
-  cancelAnimationFrame(raf);
-
-  rockets = [];
-  particles = [];
-  ctx.clearRect(0, 0, w, h);
-
-  stopSound(finaleSound);
-  stopSound(whistleSound);
-  stopSound(explosionSound);
-
-  document.getElementById("letterSection").scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
-}
 .garland path {
   fill: none;
   stroke: #c6a45f;
@@ -835,7 +577,7 @@ function stopFinale() {
   border-radius: 50%;
   object-fit: contain;
   object-position: center;
-  background: #000;
+  background: #10251e;
   border: 3px solid #123d32;
 }
 
@@ -1202,189 +944,442 @@ footer {
     SOME MEMORIES<br>ARE PRICELESS ✨
   </div>
 </div>
+
+<!-- MEMORY WALL -->
+
+<section class="gallery" id="gallery">
+
+  <h2>THE BEAUTIFUL MEMORIES</h2>
+
+  <p class="gallery-sub">
+    MOMENTS • SMILES • MEMORIES • TOGETHERNESS
+  </p>
+
+  <div class="wall" id="wall">
+
+    <svg class="garland" viewBox="0 0 1000 100" preserveAspectRatio="none">
+      <path d="M0 8 Q250 110 500 55 T1000 8"/>
+      <circle class="mini-bulb" cx="100" cy="39" r="7" fill="#e8c36a" color="#e8c36a"/>
+      <circle class="mini-bulb" cx="250" cy="70" r="7" fill="#a83245" color="#a83245"/>
+      <circle class="mini-bulb" cx="400" cy="76" r="7" fill="#36bd76" color="#36bd76"/>
+      <circle class="mini-bulb" cx="550" cy="54" r="7" fill="#e8c36a" color="#e8c36a"/>
+      <circle class="mini-bulb" cx="700" cy="35" r="7" fill="#a83245" color="#a83245"/>
+      <circle class="mini-bulb" cx="850" cy="18" r="7" fill="#36bd76" color="#36bd76"/>
+    </svg>
+
+    <!-- MAIN TEAM PHOTO: keep this exact filename in the GitHub repository -->
+    <div class="group-photo-card">
+      <img
+        src="Screenshot%202026-12-25%20170120.png"
+        alt="Pramod Sir and the team"
+        loading="eager"
+        onerror="this.onerror=null;this.src='Screenshot 2026-12-25 170120.png';"
+      >
+      <div class="group-caption">Our Team • Our Memories ❤️</div>
+    </div>
+
+    <div class="photo-grid">
+      <div class="photo-card">
+        <div class="hanger"></div><div class="clip"></div>
+        <img src="WhatsApp%20Image%202026-12-25%20at%2010.43.20%20AM.jpeg" alt="Memory one" loading="lazy">
+        <div class="caption">A beautiful moment ✨</div>
+      </div>
+
+      <div class="photo-card">
+        <div class="hanger"></div><div class="clip"></div>
+        <img src="WhatsApp%20Image%202026-12-25%20at%2010.43.21%20AM.jpeg" alt="Memory two" loading="lazy">
+        <div class="caption">Moments to remember ❤️</div>
+      </div>
+
+      <div class="photo-card">
+        <div class="hanger"></div><div class="clip"></div>
+        <img src="pic%202.jpeg" alt="Memory three" loading="lazy">
+        <div class="caption">Together is special 🎄</div>
+      </div>
+
+      <div class="photo-card">
+        <div class="hanger"></div><div class="clip"></div>
+        <img src="pic%203.jpeg" alt="Memory four" loading="lazy">
+        <div class="caption">Memories forever 👑</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="final-message">Keep Smiling, Keep Inspiring! 👑</div>
+</section>
+
+<footer>MADE WITH ❤️ & RESPECT</footer>
+
+<!-- AUDIO FILES -->
+
+<audio id="birthdayMusic"
+src="HAPPY BIRTHDAY TO YOU  PIANO INSTRUMENTAL  BEST HAPPY BITHDAY MUSIC 2021 - Benote (1).mp3"
+preload="auto" loop></audio>
+
+<audio id="finaleSound"
+src="fixtheaudio-fireworks-finale-blast-250791.mp3"
+preload="auto"></audio>
+
+<audio id="whistleSound"
+src="alex_jauk-firework-whistle-190306.mp3"
+preload="auto"></audio>
+
+<audio id="explosionSound"
+src="alex_jauk-firework-explosion-with-echo-147321.mp3"
+preload="auto"></audio>
+
 <script>
 
-/* CANDLE BLOW */
+/* SNOW */
 
-let candlesBlown = false;
+const snowContainer = document.getElementById("snow");
 
-function blowCandles() {
-  if (candlesBlown) return;
-
-  candlesBlown = true;
-
-  document.querySelectorAll(".flame").forEach((flame, index) => {
-    setTimeout(() => flame.classList.add("out"), index * 180);
-  });
-
-  const button = document.getElementById("blowButton");
-  button.textContent = "✨ WISH GRANTED!";
-  button.disabled = true;
-
-  // Birthday music starts when candles are blown
-  music.volume = 0.65;
-  music.play().catch(error => console.log("Music playback:", error));
-
-  // Fireworks with sound effects
-  startFinale();
-
-  setTimeout(() => {
-    document.getElementById("letterSection").scrollIntoView({
-      behavior: "smooth",
-      block: "center"
-    });
-  }, 1800);
+for (let i = 0; i < 45; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snowflake";
+  snow.textContent = "❄";
+  snow.style.left = Math.random() * 100 + "%";
+  snow.style.fontSize = (8 + Math.random() * 12) + "px";
+  snow.style.animationDuration = (7 + Math.random() * 12) + "s";
+  snow.style.animationDelay = (-Math.random() * 15) + "s";
+  snowContainer.appendChild(snow);
 }
 
-/* OPEN BIRTHDAY LETTER */
+/* AUDIO */
+
+const music = document.getElementById("birthdayMusic");
+const finaleSound = document.getElementById("finaleSound");
+const whistleSound = document.getElementById("whistleSound");
+const explosionSound = document.getElementById("explosionSound");
+
+function playSound(audio, volume = 1) {
+  try {
+    audio.volume = volume;
+    audio.currentTime = 0;
+    const promise = audio.play();
+    if (promise && promise.catch) {
+      promise.catch(error => console.warn("Audio playback issue:", error));
+    }
+  } catch (error) {
+    console.warn(error);
+  }
+}
+
+function stopSound(audio) {
+  audio.pause();
+  audio.currentTime = 0;
+}
+
+/* FIREWORKS */
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let w = 0, h = 0;
+let particles = [], rockets = [];
+let fireworksRunning = false;
+let rocketTimer, fireworksTimer, raf;
+let lastBoom = 0;
+
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  w = window.innerWidth;
+  h = window.innerHeight;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  canvas.style.width = w + "px";
+  canvas.style.height = h + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function launchRocket() {
+  if (!fireworksRunning) return;
+
+  rockets.push({
+    x: Math.random() * w,
+    y: h + 10,
+    target: 80 + Math.random() * h * .48,
+    speed: 5 + Math.random() * 3,
+    hue: [42, 48, 5, 350, 120, 190][Math.floor(Math.random() * 6)]
+  });
+
+  if (Math.random() > .35) playSound(whistleSound, .35);
+}
+
+function explode(x, y, hue) {
+  for (let i = 0; i < 80; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const s = 1.2 + Math.random() * 5;
+
+    particles.push({
+      x, y,
+      vx: Math.cos(a) * s,
+      vy: Math.sin(a) * s,
+      life: 1,
+      decay: .008 + Math.random() * .014,
+      size: 1.5 + Math.random() * 2.5,
+      hue
+    });
+  }
+
+  if (Date.now() - lastBoom > 500) {
+    playSound(explosionSound, .5);
+    lastBoom = Date.now();
+  }
+}
+
+function animateFireworks() {
+  if (!fireworksRunning) return;
+
+  ctx.clearRect(0, 0, w, h);
+
+  for (let i = rockets.length - 1; i >= 0; i--) {
+    const r = rockets[i];
+    r.y -= r.speed;
+
+    ctx.beginPath();
+    ctx.arc(r.x, r.y, 2, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffe5a1";
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = "#ffcc55";
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    if (r.y <= r.target) {
+      explode(r.x, r.y, r.hue);
+      rockets.splice(i, 1);
+    }
+  }
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += .035;
+    p.vx *= .99;
+    p.vy *= .99;
+    p.life -= p.decay;
+
+    if (p.life <= 0) {
+      particles.splice(i, 1);
+      continue;
+    }
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = `hsla(${p.hue},100%,65%,${p.life})`;
+    ctx.shadowBlur = 10;
+    ctx.shadowColor = `hsl(${p.hue},100%,65%)`;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  raf = requestAnimationFrame(animateFireworks);
+}
+
+function startFinale() {
+  fireworksRunning = true;
+  playSound(finaleSound, .65);
+  launchRocket();
+  rocketTimer = setInterval(launchRocket, 380);
+  raf = requestAnimationFrame(animateFireworks);
+  fireworksTimer = setTimeout(stopFinale, 5000);
+}
+
+function stopFinale() {
+  fireworksRunning = false;
+  clearInterval(rocketTimer);
+  clearTimeout(fireworksTimer);
+  cancelAnimationFrame(raf);
+
+  rockets = [];
+  particles = [];
+  ctx.clearRect(0, 0, w, h);
+
+  stopSound(finaleSound);
+  stopSound(whistleSound);
+  stopSound(explosionSound);
+
+  document.getElementById("letterSection").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+/* BLOW CANDLES */
+
+let started = false;
+
+function blowCandles() {
+  if (started) return;
+  started = true;
+
+  const button = document.getElementById("blowButton");
+  button.disabled = true;
+  button.textContent = "✨ MAKE A WISH! ✨";
+
+  document.querySelectorAll(".flame").forEach((flame, i) => {
+    setTimeout(() => flame.classList.add("out"), i * 100);
+  });
+
+  playSound(music, .75);
+  startFinale();
+}
+
+/* OPEN LETTER */
+
+let opened = false;
 
 function openLetter() {
-  const letter = document.getElementById("letterCard");
-  const button = document.getElementById("letterButton");
-  const unlock = document.getElementById("unlockWrap");
+  if (opened) return;
+  opened = true;
 
-  letter.classList.add("show");
-  button.style.display = "none";
-
-  setTimeout(() => {
-    unlock.classList.add("show");
-  }, 800);
+  document.getElementById("letterCard").classList.add("show");
+  document.getElementById("letterButton").style.display = "none";
 
   setTimeout(() => {
-    letter.scrollIntoView({
+    document.getElementById("unlockWrap").classList.add("show");
+    document.getElementById("letterCard").scrollIntoView({
       behavior: "smooth",
       block: "center"
     });
-  }, 300);
+  }, 700);
+}
+
+/* CINEMATIC PARTICLES */
+
+function createMagicParticles(container) {
+  for (let i = 0; i < 85; i++) {
+    const p = document.createElement("span");
+    p.className = "magic-particle";
+    p.style.left = Math.random() * 100 + "%";
+    p.style.top = Math.random() * 100 + "%";
+    p.style.setProperty("--dx", (Math.random() - .5) * 650 + "px");
+    p.style.setProperty("--dy", (Math.random() - .5) * 650 + "px");
+    p.style.animationDelay = Math.random() * .8 + "s";
+    container.appendChild(p);
+  }
 }
 
 /* UNLOCK MEMORIES */
 
-let memoriesUnlocked = false;
+let unlocked = false;
 
 function unlockMemories() {
-  if (memoriesUnlocked) return;
+  if (unlocked) return;
+  unlocked = true;
 
-  memoriesUnlocked = true;
+  const btn = document.getElementById("unlockButton");
+  btn.disabled = true;
+  btn.textContent = "✨ MEMORIES UNLOCKED ✨";
 
   const cinema = document.getElementById("cinematic");
-  const unlockButton = document.getElementById("unlockButton");
-
-  unlockButton.disabled = true;
+  createMagicParticles(cinema);
   cinema.classList.add("active");
 
-  // Golden magical particles
-  for (let i = 0; i < 75; i++) {
-    const particle = document.createElement("div");
-
-    particle.className = "magic-particle";
-    particle.style.left = Math.random() * 100 + "%";
-    particle.style.top = Math.random() * 100 + "%";
-
-    particle.style.setProperty(
-      "--dx",
-      (Math.random() * 600 - 300) + "px"
-    );
-
-    particle.style.setProperty(
-      "--dy",
-      (Math.random() * 600 - 300) + "px"
-    );
-
-    cinema.appendChild(particle);
-  }
+  setTimeout(() => {
+    cinema.style.transition = "opacity 1s ease";
+    cinema.style.opacity = "0";
+  }, 2400);
 
   setTimeout(() => {
     cinema.classList.remove("active");
+    cinema.style.display = "none";
 
     const gallery = document.getElementById("gallery");
     gallery.classList.add("show");
-
-    revealPhotos();
 
     gallery.scrollIntoView({
       behavior: "smooth",
       block: "start"
     });
 
-  }, 2700);
+    startPhotoReveal();
+  }, 3500);
 }
 
-/* CINEMATIC PHOTO ARRANGEMENT */
+/* PHOTO ENTRY AND SWING */
 
-function revealPhotos() {
-  const groupPhoto = document.querySelector(".group-photo-card");
-  const photos = document.querySelectorAll(".photo-card");
+function startPhotoReveal() {
+  const cards = [
+    document.querySelector(".group-photo-card"),
+    ...document.querySelectorAll(".photo-card")
+  ].filter(Boolean);
 
-  groupPhoto.classList.add("enter-left");
-
-  photos.forEach((photo, index) => {
+  cards.forEach((card, i) => {
     setTimeout(() => {
-      if (index % 2 === 0) {
-        photo.classList.add("enter-left");
-      } else {
-        photo.classList.add("enter-right");
-      }
-    }, 900 + index * 650);
+      card.classList.add(i % 2 === 0 ? "enter-left" : "enter-right");
+
+      setTimeout(() => {
+        card.classList.add("swinging");
+      }, 1750);
+
+    }, i * 650);
   });
 
-  setTimeout(() => {
-    groupPhoto.classList.add("swinging");
-
-    photos.forEach(photo => {
-      photo.classList.add("swinging");
-    });
-
-    startGentleSwing();
-  }, 4000);
+  startWindPhysics(cards);
 }
 
-/* GENTLE PHOTO SWING */
+/* GENTLE PENDULUM WIND PHYSICS */
 
-function startGentleSwing() {
-  const cards = document.querySelectorAll(
-    ".group-photo-card.swinging, .photo-card.swinging"
-  );
+function startWindPhysics(cards) {
+  const states = cards.map((card, i) => ({
+    card,
+    angle: 0,
+    velocity: 0,
+    natural: 1.2 + Math.random() * .7,
+    phase: Math.random() * Math.PI * 2,
+    strength: 2.2 + Math.random() * 1.5
+  }));
 
-  let angle = 0;
-  let direction = 1;
+  let last = performance.now();
 
-  function swing() {
-    if (!document.getElementById("gallery").classList.contains("show")) {
-      return;
-    }
+  function physics(now) {
+    const dt = Math.min((now - last) / 1000, .04);
+    last = now;
 
-    angle += direction * 0.035;
+    const time = now / 1000;
 
-    if (angle > 2.2 || angle < -2.2) {
-      direction *= -1;
-    }
+    const breeze =
+      Math.sin(time * .65) * .65 +
+      Math.sin(time * 1.27) * .32 +
+      Math.sin(time * .21) * .35;
 
-    cards.forEach((card, index) => {
-      const offset = Math.sin(angle + index * 0.8) * 1.3;
-      card.style.transform = `rotate(${offset}deg)`;
+    states.forEach(s => {
+      const gust = breeze + Math.sin(time * 1.1 + s.phase) * .28;
+      const target = gust * s.strength;
+
+      const acceleration =
+        (target - s.angle) * s.natural * s.natural -
+        s.velocity * 1.25;
+
+      s.velocity += acceleration * dt;
+      s.angle += s.velocity * dt;
+      s.angle = Math.max(-8, Math.min(8, s.angle));
+
+      if (s.card.classList.contains("swinging")) {
+        s.card.style.transform = `rotate(${s.angle.toFixed(2)}deg)`;
+        s.card.style.opacity = "1";
+      }
     });
 
-    requestAnimationFrame(swing);
+    requestAnimationFrame(physics);
   }
 
-  swing();
+  requestAnimationFrame(physics);
 }
 
-/* CHECK IMAGE LOADING */
+/* IMAGE ERROR CHECK */
 
-document.querySelectorAll(
-  ".group-photo-card img, .photo-card img"
-).forEach(img => {
-
+document.querySelectorAll(".photo-card img, .group-photo-card img").forEach(img => {
   img.addEventListener("error", () => {
-    console.error("Image not found:", img.src);
+    console.warn("Photo not found. Check exact filename and capitalization:", img.getAttribute("src"));
   });
-
-  img.addEventListener("load", () => {
-    console.log("Image loaded:", img.src);
-  });
-
 });
 
 </script>
