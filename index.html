@@ -447,3 +447,563 @@ body::before {
 @keyframes magicFly {
   to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); }
 }
+/* PHOTO GALLERY */
+
+.gallery-section {
+  display: none;
+  padding: 90px 18px 100px;
+  text-align: center;
+  min-height: 100vh;
+}
+
+.gallery-section.show {
+  display: block;
+  animation: letterIn 1s ease both;
+}
+
+.gallery-section h2 {
+  font: clamp(25px, 5vw, 43px) Cinzel, serif;
+  color: var(--gold-light);
+  margin-bottom: 15px;
+}
+
+.gallery-subtitle {
+  color: #d8cba9;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 45px;
+}
+
+.photo-grid {
+  width: min(850px, 95vw);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.photo-card {
+  padding: 12px;
+  border: 1px solid #c9a765;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #174332, #0a2119);
+  box-shadow: 0 10px 30px #0006, 0 0 20px #d8b76a22;
+  opacity: 0;
+  transform: translateY(35px) scale(.94);
+  transition: opacity .8s, transform .8s;
+}
+
+.photo-card.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 9px;
+  background: #0a2119;
+}
+
+.photo-card p {
+  color: var(--gold-light);
+  font: 14px Cinzel, serif;
+  margin: 13px 0 5px;
+}
+
+/* GROUP PHOTO - CIRCULAR GOLD FRAME */
+
+.group-photo-card {
+  width: min(390px, 88vw);
+  margin: 0 auto 45px;
+  padding: 16px;
+  border-radius: 24px;
+  border: 1px solid #e5c77f;
+  background: linear-gradient(145deg, #1b513d, #071b14);
+  box-shadow: 0 0 35px #e6c78344, 0 15px 35px #0008;
+  opacity: 0;
+  transform: translateY(35px) scale(.9);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.group-photo-card.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.group-photo-card .circle-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 9px;
+  border-radius: 50%;
+  border: 3px solid #e6c783;
+  background: radial-gradient(circle, #fff0c5, #9b7135);
+  box-shadow: 0 0 0 5px #143c2e, 0 0 25px #e6c78377;
+  overflow: hidden;
+}
+
+.group-photo-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #0b241b;
+}
+
+.group-photo-card p {
+  color: var(--gold-light);
+  font: 15px Cinzel, serif;
+  margin-top: 17px;
+}
+
+.gallery-footer {
+  margin-top: 50px;
+  color: #e4d4ad;
+  font: 25px "Great Vibes", cursive;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 15px;
+  text-align: center;
+  border-top: 1px solid #c9a76544;
+  color: #c9b98f;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+  .hero { padding-top: 125px; }
+  .photo-grid { grid-template-columns: 1fr; }
+  .photo-card img { height: 240px; }
+  .cake-area { transform: scale(.9); }
+  .letter-card p { font-size: 13px; }
+  .light-string { height: 90px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+<div id="snow"></div>
+<canvas id="fireworks"></canvas>
+
+<!-- CHRISTMAS LIGHTS -->
+<div class="light-string">
+<svg viewBox="0 0 1200 130" preserveAspectRatio="none">
+  <path class="wire" d="M0 10 Q300 120 600 35 T1200 10"/>
+  <circle class="bulb" cx="100" cy="48" r="6" fill="#ff5555" style="color:#ff5555"/>
+  <circle class="bulb" cx="220" cy="77" r="6" fill="#ffe58a" style="color:#ffe58a"/>
+  <circle class="bulb" cx="350" cy="91" r="6" fill="#7dffb0" style="color:#7dffb0"/>
+  <circle class="bulb" cx="480" cy="73" r="6" fill="#ff5555" style="color:#ff5555"/>
+  <circle class="bulb" cx="600" cy="35" r="6" fill="#ffe58a" style="color:#ffe58a"/>
+  <circle class="bulb" cx="730" cy="18" r="6" fill="#7dffb0" style="color:#7dffb0"/>
+  <circle class="bulb" cx="850" cy="15" r="6" fill="#ff5555" style="color:#ff5555"/>
+  <circle class="bulb" cx="980" cy="25" r="6" fill="#ffe58a" style="color:#ffe58a"/>
+  <circle class="bulb" cx="1100" cy="17" r="6" fill="#7dffb0" style="color:#7dffb0"/>
+</svg>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="crown">👑</div>
+  <div class="royal-tag">A SPECIAL CELEBRATION</div>
+  <h1>HAPPY BIRTHDAY</h1>
+  <p class="subtitle">TO OUR ONE & ONLY PRAMOD SIR ❤️</p>
+
+  <div class="cake-area">
+    <div class="candle">
+      <div class="flame"></div>
+    </div>
+    <div class="candle">
+      <div class="flame"></div>
+    </div>
+    <div class="candle">
+      <div class="flame"></div>
+    </div>
+    <div class="cake">
+      <div class="cake-bottom"></div>
+    </div>
+  </div>
+
+  <button class="main-btn" id="blowBtn" onclick="blowCandles()">
+    🎂 BLOW THE CANDLES
+  </button>
+  <p class="hint">Make a wish, Sir! ✨</p>
+</section>
+
+<!-- LETTER -->
+<section class="letter-section" id="letterSection">
+  <div class="section-label">A LITTLE SOMETHING FROM YOUR TEAM</div>
+  <h2>Dear Pramod Sir ❤️</h2>
+
+  <button class="letter-btn" id="letterBtn" onclick="showLetter()">
+    💌 OPEN YOUR BIRTHDAY LETTER
+  </button>
+
+  <div class="letter-card" id="letterCard">
+    <h3>Dear Sir, ❤️😂</h3>
+
+    <p>
+      Sabse pehle toh Happy Birthday Sir! 🎂🥳
+    </p>
+
+    <p>
+      Aaj ka din special hai kyunki aaj us legend ka birthday hai
+      jo khud TL hain, lekin harkatein kabhi-kabhi team member wali
+      karte hain! 😂
+    </p>
+
+    <p>
+      Sir, aapki ek khaas baat hai… kaam ke time TL mode ON,
+      aur masti ke time sabse pehle aap hi LINE mein khade milte ho! 🤣
+    </p>
+
+    <p>
+      Dusron ko roast karne mein aapka koi competition nahi hai.
+      Aapke saamne toh Google bhi jawab dhoondhne lagta hai! 😂
+    </p>
+
+    <p>
+      Kabhi motivation ke naam par lecture, kabhi mazaak ke naam
+      par beizzati aur kabhi ek hi line mein poori team ki bolti
+      band… ye talent sirf aapke paas hai! 🤭
+    </p>
+
+    <p>
+      Lekin sach kahen toh aap jaise TL ke saath kaam karna boring
+      toh bilkul nahi ho sakta. Aapki masti, aapka support aur
+      aapka alag hi andaaz team ke environment ko special banata hai.
+    </p>
+
+    <p class="poem">
+      Roasting mein aapka naam top par rahe,<br>
+      Aapka attitude hamesha zabardast rahe,<br>
+      Targets aur tension aapse door rahein,<br>
+      Aur salary ke saath incentives bhi bharpoor rahein! 😂
+    </p>
+
+    <p>
+      Bhagwan kare aapki life mein khushiyan unlimited ho,
+      success double ho aur problems aapse utni hi door rahein
+      jitna month-end mein targets humse door bhaagte hain! 🤣
+    </p>
+
+    <p>
+      Aur haan Sir, aaj ke din aapko roast karne ka haq hum bhi
+      rakhte hain… kyunki aaj aap TL nahi, birthday boy hain! 😂👑
+    </p>
+
+    <div class="birthday-title">
+      HAPPY BIRTHDAY TO OUR ONE AND ONLY ROAST MASTER TL! 🔥❤️
+    </div>
+
+    <p>
+      Aise hi haste rahiye, hasate rahiye aur team ki band bajate rahiye!
+    </p>
+
+    <p class="sign">
+      With lots of respect, masti & unlimited complaints,<br>
+      Your Team ❤️
+    </p>
+  </div>
+
+  <div class="unlock-wrap" id="unlockWrap">
+    <button class="unlock-btn" onclick="unlockMemories()">
+      ✨ UNLOCK TEAM MEMORIES ✨
+    </button>
+  </div>
+</section>
+
+<!-- CINEMATIC TRANSITION -->
+<div class="cinematic" id="cinematic">
+  <div class="light-sweep"></div>
+  <div class="cinema-title">
+    SOME MEMORIES ARE FOREVER ❤️
+  </div>
+</div>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="section-label">OUR SPECIAL MOMENTS</div>
+  <h2>TEAM AVNIT MEMORIES</h2>
+  <p class="gallery-subtitle">ONE TEAM • MANY MEMORIES • UNLIMITED MASTI</p>
+
+  <div class="group-photo-card">
+    <div class="circle-frame">
+      <img
+        src="Screenshot%202026-12-25%20170120.png"
+        alt="Our Team Group Photo"
+        onerror="this.onerror=null;this.src='Screenshot 2026-12-25 170120.png';"
+      >
+    </div>
+    <p>❤️ OUR CRAZY TEAM ❤️</p>
+  </div>
+
+  <div class="photo-grid">
+
+    <div class="photo-card">
+      <img src="WhatsApp Image 2026-12-25 at 10.43.20 AM.jpeg" alt="Team Memory 1">
+      <p>Beautiful Moments ✨</p>
+    </div>
+
+    <div class="photo-card">
+      <img src="WhatsApp Image 2026-12-25 at 10.43.21 AM.jpeg" alt="Team Memory 2">
+      <p>Unforgettable Smiles ❤️</p>
+    </div>
+
+    <div class="photo-card">
+      <img src="pic 2.jpeg" alt="Team Memory 3">
+      <p>Team Bonding 🤝</p>
+    </div>
+
+    <div class="photo-card">
+      <img src="pic 3.jpeg" alt="Team Memory 4">
+      <p>Unlimited Masti 😂</p>
+    </div>
+
+  </div>
+
+  <div class="gallery-footer">
+    Together we work, together we laugh, together we celebrate! ❤️
+  </div>
+</section>
+
+<footer>
+  MADE WITH ❤️ BY TEAM AVNIT | HAPPY BIRTHDAY PRAMOD SIR
+</footer>
+<!-- AUDIO -->
+<audio id="birthdayMusic" preload="auto">
+  <source src="HAPPY BIRTHDAY TO YOU  PIANO INSTRUMENTAL  BEST HAPPY BITHDAY MUSIC 2021 - Benote (1).mp3" type="audio/mpeg">
+</audio>
+
+<audio id="fireworkSound" preload="auto">
+  <source src="fixtheaudio-fireworks-finale-blast-250791.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="whistleSound" preload="auto">
+  <source src="alex_jauk-firework-whistle-190306.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="explosionSound" preload="auto">
+  <source src="alex_jauk-firework-explosion-with-echo-147321.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* SNOW */
+
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 65; i++) {
+  const flake = document.createElement("div");
+  flake.className = "snowflake";
+  flake.textContent = "❄";
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.fontSize = (8 + Math.random() * 13) + "px";
+  flake.style.animationDuration = (7 + Math.random() * 12) + "s";
+  flake.style.animationDelay = (Math.random() * 10) + "s";
+  snow.appendChild(flake);
+}
+
+/* CANDLE BLOW */
+
+let candlesBlown = false;
+
+function blowCandles() {
+  if (candlesBlown) return;
+
+  candlesBlown = true;
+
+  document.querySelectorAll(".flame").forEach((flame, index) => {
+    setTimeout(() => flame.classList.add("out"), index * 150);
+  });
+
+  const button = document.getElementById("blowBtn");
+  button.textContent = "✨ WISH GRANTED!";
+  button.disabled = true;
+
+  const music = document.getElementById("birthdayMusic");
+  music.volume = 0.8;
+  music.play().catch(() => {});
+
+  startFireworks();
+
+  setTimeout(() => {
+    document.getElementById("letterSection").scrollIntoView({
+      behavior: "smooth"
+    });
+  }, 1800);
+}
+
+/* FIREWORKS */
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let fireworksRunning = false;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function createFirework() {
+  const x = Math.random() * canvas.width;
+  const y = Math.random() * canvas.height * 0.55;
+
+  const colors = ["#ffe7a3", "#ff647b", "#8dffbd", "#fff4d1"];
+
+  for (let i = 0; i < 55; i++) {
+    const angle = Math.PI * 2 * i / 55;
+    const speed = 1 + Math.random() * 5;
+
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 70,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+}
+
+function animateFireworks() {
+  if (!fireworksRunning && particles.length === 0) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    return;
+  }
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  particles.forEach((p) => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.035;
+    p.life--;
+
+    ctx.globalAlpha = Math.max(0, p.life / 70);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  ctx.globalAlpha = 1;
+  particles = particles.filter(p => p.life > 0);
+
+  requestAnimationFrame(animateFireworks);
+}
+
+function startFireworks() {
+  if (fireworksRunning) return;
+
+  fireworksRunning = true;
+  animateFireworks();
+
+  const fireworkSound = document.getElementById("fireworkSound");
+  fireworkSound.volume = 0.5;
+  fireworkSound.play().catch(() => {});
+
+  const interval = setInterval(() => {
+    createFirework();
+  }, 350);
+
+  setTimeout(() => {
+    clearInterval(interval);
+    fireworksRunning = false;
+  }, 5000);
+}
+
+/* LETTER */
+
+function showLetter() {
+  const card = document.getElementById("letterCard");
+  const button = document.getElementById("letterBtn");
+  const unlock = document.getElementById("unlockWrap");
+
+  card.classList.add("show");
+  button.style.display = "none";
+
+  setTimeout(() => {
+    unlock.classList.add("show");
+  }, 900);
+
+  setTimeout(() => {
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, 200);
+}
+
+/* CINEMATIC MEMORY REVEAL */
+
+function unlockMemories() {
+  const cinema = document.getElementById("cinematic");
+
+  cinema.classList.add("active");
+
+  for (let i = 0; i < 65; i++) {
+    const particle = document.createElement("div");
+    particle.className = "magic-particle";
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.top = Math.random() * 100 + "%";
+    particle.style.setProperty("--dx", (Math.random() * 500 - 250) + "px");
+    particle.style.setProperty("--dy", (Math.random() * 500 - 250) + "px");
+
+    cinema.appendChild(particle);
+  }
+
+  setTimeout(() => {
+    cinema.classList.remove("active");
+
+    document.getElementById("gallery").classList.add("show");
+
+    startPhotoReveal();
+
+    document.getElementById("gallery").scrollIntoView({
+      behavior: "smooth"
+    });
+  }, 2600);
+}
+
+/* PHOTO TRANSITIONS */
+
+function startPhotoReveal() {
+  const cards = [
+    document.querySelector(".group-photo-card"),
+    ...document.querySelectorAll(".photo-card")
+  ];
+
+  cards.forEach((card, index) => {
+    setTimeout(() => {
+      card.classList.add("visible");
+    }, index * 450);
+  });
+}
+
+/* IMAGE ERROR CHECK */
+
+document.querySelectorAll(
+  ".photo-card img, .group-photo-card img"
+).forEach((img) => {
+  img.addEventListener("error", () => {
+    console.warn("Image not found:", img.getAttribute("src"));
+  });
+});
+
+</script>
+
+</body>
+</html>
