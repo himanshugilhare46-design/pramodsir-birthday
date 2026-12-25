@@ -19,6 +19,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -70,6 +71,7 @@ body::before {
 }
 
 .light-string svg { width: 100%; height: 100%; overflow: visible; }
+
 .wire { fill: none; stroke: #b99a5b; stroke-width: 2; }
 
 .bulb {
@@ -447,146 +449,603 @@ body::before {
 @keyframes magicFly {
   to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); }
 }
+
 /* PHOTO GALLERY */
 
-.gallery-section {
+.gallery {
   display: none;
-  padding: 90px 18px 100px;
+  position: relative;
+  padding: 75px 15px 110px;
+  overflow: hidden;
   text-align: center;
-  min-height: 100vh;
+  background: linear-gradient(180deg, #0b291f, #123e30 50%, #071b17);
 }
 
-.gallery-section.show {
+.gallery.show {
   display: block;
-  animation: letterIn 1s ease both;
+  animation: galleryIn 1.5s ease both;
 }
 
-.gallery-section h2 {
-  font: clamp(25px, 5vw, 43px) Cinzel, serif;
+@keyframes galleryIn {
+  from { opacity: 0; filter: blur(12px); transform: scale(.97); }
+  to { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+
+.gallery h2 {
+  font: clamp(26px, 5vw, 44px) Cinzel, serif;
   color: var(--gold-light);
-  margin-bottom: 15px;
+  margin-bottom: 12px;
 }
 
-.gallery-subtitle {
-  color: #d8cba9;
-  font-size: 12px;
-  letter-spacing: 2px;
-  margin-bottom: 45px;
+.gallery-sub {
+  color: #d8d0b8;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 35px;
 }
 
-.photo-grid {
-  width: min(850px, 95vw);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 25px;
+.wall {
+  width: min(1100px, 100%);
+  margin: auto;
+  position: relative;
+  min-height: 920px;
+  padding: 20px 10px 40px;
 }
 
-.photo-card {
-  padding: 12px;
-  border: 1px solid #c9a765;
-  border-radius: 15px;
-  background: linear-gradient(145deg, #174332, #0a2119);
-  box-shadow: 0 10px 30px #0006, 0 0 20px #d8b76a22;
-  opacity: 0;
-  transform: translateY(35px) scale(.94);
-  transition: opacity .8s, transform .8s;
-}
+/* GARLAND */
 
-.photo-card.visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.photo-card img {
-  display: block;
+.garland {
+  position: absolute;
+  top: 15px;
+  left: 0;
   width: 100%;
-  height: 260px;
-  object-fit: cover;
-  border-radius: 9px;
-  background: #0a2119;
+  height: 100px;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 4;
+  transform-origin: top center;
+  animation: garlandWind 5.5s ease-in-out infinite alternate;
 }
 
-.photo-card p {
-  color: var(--gold-light);
-  font: 14px Cinzel, serif;
-  margin: 13px 0 5px;
+@keyframes garlandWind {
+  from { transform: rotate(-.7deg) translateY(-2px); }
+  to { transform: rotate(.7deg) translateY(3px); }
+}
+<section class="gallery" id="gallery">
+  <div class="section-label">THE BEAUTIFUL MEMORIES</div>
+  <h2>TEAM AVNIT</h2>
+  <p class="gallery-sub">MOMENTS • SMILES • MEMORIES • TOGETHERNESS</p>
+
+  <div class="wall">
+
+    <svg class="garland" viewBox="0 0 1100 100" preserveAspectRatio="none">
+      <path d="M0 10 Q275 100 550 35 T1100 10"/>
+      <circle class="mini-bulb" cx="100" cy="39" r="6" fill="#e8c36a" color="#e8c36a"/>
+      <circle class="mini-bulb" cx="230" cy="65" r="6" fill="#a83245" color="#a83245"/>
+      <circle class="mini-bulb" cx="360" cy="77" r="6" fill="#36bd76" color="#36bd76"/>
+      <circle class="mini-bulb" cx="490" cy="53" r="6" fill="#e8c36a" color="#e8c36a"/>
+      <circle class="mini-bulb" cx="620" cy="25" r="6" fill="#a83245" color="#a83245"/>
+      <circle class="mini-bulb" cx="750" cy="19" r="6" fill="#36bd76" color="#36bd76"/>
+      <circle class="mini-bulb" cx="880" cy="23" r="6" fill="#e8c36a" color="#e8c36a"/>
+      <circle class="mini-bulb" cx="1010" cy="15" r="6" fill="#a83245" color="#a83245"/>
+    </svg>
+
+    <div class="group-photo-card">
+      <img
+        src="Screenshot%202026-12-25%20170120.webp"
+        alt="Our Team Group Photo"
+        loading="eager"
+      >
+      <div class="group-caption">Our Team • Our Memories ❤️</div>
+    </div>
+
+    <div class="photo-grid">
+      <div class="photo-card">
+        <div class="hanger"></div><div class="clip"></div>
+        <img src="WhatsApp%20Image%202026-12-25%20at%2010.43.20%20AM.jpeg" alt="Memory one" loading="lazy">
+        <div class="caption">A beautiful moment ✨</div>
+      </div>
+
+      <div class="photo-card">
+        <div class="hanger"></div><div class="clip"></div>
+        <img src="WhatsApp%20Image%202026-12-25%20at%2010.43.21%20AM.jpeg" alt="Memory two" loading="lazy">
+        <div class="caption">Moments to remember ❤️</div>
+      </div>
+
+      <div class="photo-card">
+        <div class="hanger"></div><div class="clip"></div>
+        <img src="pic%202.jpeg" alt="Memory three" loading="lazy">
+        <div class="caption">Together is special 🎄</div>
+      </div>
+
+      <div class="photo-card">
+        <div class="hanger"></div><div class="clip"></div>
+        <img src="pic%203.jpeg" alt="Memory four" loading="lazy">
+        <div class="caption">Memories forever 👑</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="final-message">Keep Smiling, Keep Inspiring! 👑</div>
+</section>
+
+<footer>MADE WITH ❤️ & RESPECT</footer>
+
+<!-- AUDIO FILES -->
+
+<audio id="birthdayMusic"
+src="HAPPY BIRTHDAY TO YOU  PIANO INSTRUMENTAL  BEST HAPPY BITHDAY MUSIC 2021 - Benote (1).mp3"
+preload="auto" loop></audio>
+
+<audio id="finaleSound"
+src="fixtheaudio-fireworks-finale-blast-250791.mp3"
+preload="auto"></audio>
+
+<audio id="whistleSound"
+src="alex_jauk-firework-whistle-190306.mp3"
+preload="auto"></audio>
+
+<audio id="explosionSound"
+src="alex_jauk-firework-explosion-with-echo-147321.mp3"
+preload="auto"></audio>
+
+<script>
+
+/* SNOW */
+
+const snowContainer = document.getElementById("snow");
+
+for (let i = 0; i < 45; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snowflake";
+  snow.textContent = "❄";
+  snow.style.left = Math.random() * 100 + "%";
+  snow.style.fontSize = (8 + Math.random() * 12) + "px";
+  snow.style.animationDuration = (7 + Math.random() * 12) + "s";
+  snow.style.animationDelay = (-Math.random() * 15) + "s";
+  snowContainer.appendChild(snow);
 }
 
-/* GROUP PHOTO - CIRCULAR GOLD FRAME */
+/* AUDIO */
+
+const music = document.getElementById("birthdayMusic");
+const finaleSound = document.getElementById("finaleSound");
+const whistleSound = document.getElementById("whistleSound");
+const explosionSound = document.getElementById("explosionSound");
+
+function playSound(audio, volume = 1) {
+  try {
+    audio.volume = volume;
+    audio.currentTime = 0;
+    const promise = audio.play();
+    if (promise && promise.catch) {
+      promise.catch(error => console.warn("Audio playback issue:", error));
+    }
+  } catch (error) {
+    console.warn(error);
+  }
+}
+
+function stopSound(audio) {
+  audio.pause();
+  audio.currentTime = 0;
+}
+
+/* FIREWORKS */
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let w = 0, h = 0;
+let particles = [], rockets = [];
+let fireworksRunning = false;
+let rocketTimer, fireworksTimer, raf;
+let lastBoom = 0;
+
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  w = window.innerWidth;
+  h = window.innerHeight;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  canvas.style.width = w + "px";
+  canvas.style.height = h + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+function launchRocket() {
+  if (!fireworksRunning) return;
+
+  rockets.push({
+    x: Math.random() * w,
+    y: h + 10,
+    target: 80 + Math.random() * h * .48,
+    speed: 5 + Math.random() * 3,
+    hue: [42, 48, 5, 350, 120, 190][Math.floor(Math.random() * 6)]
+  });
+
+  if (Math.random() > .35) playSound(whistleSound, .35);
+}
+
+function explode(x, y, hue) {
+  for (let i = 0; i < 80; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const s = 1.2 + Math.random() * 5;
+
+    particles.push({
+      x, y,
+      vx: Math.cos(a) * s,
+      vy: Math.sin(a) * s,
+      life: 1,
+      decay: .008 + Math.random() * .014,
+      size: 1.5 + Math.random() * 2.5,
+      hue
+    });
+  }
+
+  if (Date.now() - lastBoom > 500) {
+    playSound(explosionSound, .5);
+    lastBoom = Date.now();
+  }
+}
+
+function animateFireworks() {
+  if (!fireworksRunning) return;
+
+  ctx.clearRect(0, 0, w, h);
+
+  for (let i = rockets.length - 1; i >= 0; i--) {
+    const r = rockets[i];
+    r.y -= r.speed;
+
+    ctx.beginPath();
+    ctx.arc(r.x, r.y, 2, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffe5a1";
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = "#ffcc55";
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    if (r.y <= r.target) {
+      explode(r.x, r.y, r.hue);
+      rockets.splice(i, 1);
+    }
+  }
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += .035;
+    p.vx *= .99;
+    p.vy *= .99;
+    p.life -= p.decay;
+
+    if (p.life <= 0) {
+      particles.splice(i, 1);
+      continue;
+    }
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = `hsla(${p.hue},100%,65%,${p.life})`;
+    ctx.shadowBlur = 10;
+    ctx.shadowColor = `hsl(${p.hue},100%,65%)`;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  raf = requestAnimationFrame(animateFireworks);
+}
+
+function startFinale() {
+  fireworksRunning = true;
+  playSound(finaleSound, .65);
+  launchRocket();
+  rocketTimer = setInterval(launchRocket, 380);
+  raf = requestAnimationFrame(animateFireworks);
+  fireworksTimer = setTimeout(stopFinale, 5000);
+}
+
+function stopFinale() {
+  fireworksRunning = false;
+  clearInterval(rocketTimer);
+  clearTimeout(fireworksTimer);
+  cancelAnimationFrame(raf);
+
+  rockets = [];
+  particles = [];
+  ctx.clearRect(0, 0, w, h);
+
+  stopSound(finaleSound);
+  stopSound(whistleSound);
+  stopSound(explosionSound);
+
+  document.getElementById("letterSection").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+.garland path {
+  fill: none;
+  stroke: #c6a45f;
+  stroke-width: 3;
+}
+
+.garland .mini-bulb {
+  filter: drop-shadow(0 0 8px currentColor);
+  animation: twinkle 1.7s infinite alternate;
+}
+
+/* PHOTO CARDS */
+
+.wall {
+  width: min(1100px, 100%);
+  margin: auto;
+  position: relative;
+  min-height: 0;
+  padding: 25px 10px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 55px;
+}
+
+/* FEATURED CIRCULAR TEAM PHOTO */
 
 .group-photo-card {
-  width: min(390px, 88vw);
-  margin: 0 auto 45px;
-  padding: 16px;
-  border-radius: 24px;
-  border: 1px solid #e5c77f;
-  background: linear-gradient(145deg, #1b513d, #071b14);
-  box-shadow: 0 0 35px #e6c78344, 0 15px 35px #0008;
-  opacity: 0;
-  transform: translateY(35px) scale(.9);
-  transition: opacity 1s ease, transform 1s ease;
-}
-
-.group-photo-card.visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.group-photo-card .circle-frame {
-  width: 100%;
+  position: relative;
+  width: min(360px, 78vw);
   aspect-ratio: 1 / 1;
-  padding: 9px;
+  margin: 35px auto 15px;
+  padding: 12px;
   border-radius: 50%;
-  border: 3px solid #e6c783;
-  background: radial-gradient(circle, #fff0c5, #9b7135);
-  box-shadow: 0 0 0 5px #143c2e, 0 0 25px #e6c78377;
-  overflow: hidden;
+  background: linear-gradient(145deg, #fff0c5, #b58a43, #fff8df, #9a7135);
+  border: 2px solid #f4d991;
+  box-shadow:
+    0 0 0 7px #e6c78322,
+    0 0 28px #e6c78388,
+    0 20px 50px #000b;
+  opacity: 0;
+  transform-origin: 50% 0;
+  z-index: 5;
+  overflow: visible;
+}
+
+.group-photo-card::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 1px solid #fff0c5;
+  border-radius: 50%;
+  box-shadow: 0 0 22px #e6c78399;
+  pointer-events: none;
 }
 
 .group-photo-card img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
-  background: #0b241b;
+  object-fit: contain;
+  object-position: center;
+  background: #000;
+  border: 3px solid #123d32;
 }
 
-.group-photo-card p {
+.group-photo-card .group-caption {
+  position: absolute;
+  left: 50%;
+  bottom: -48px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
   color: var(--gold-light);
-  font: 15px Cinzel, serif;
-  margin-top: 17px;
+  font: 24px "Great Vibes", cursive;
+  text-shadow: 0 2px 10px #000;
 }
 
-.gallery-footer {
-  margin-top: 50px;
-  color: #e4d4ad;
-  font: 25px "Great Vibes", cursive;
+/* FOUR MEMORY PHOTOS */
+
+.photo-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 70px 45px;
+  align-items: start;
+  padding: 10px 15px 25px;
 }
 
-/* FOOTER */
+.photo-card {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  justify-self: center;
+  padding: 11px 11px 17px;
+  background: linear-gradient(145deg, #fff8e9, #e6d5ad);
+  border: 1px solid #e6c783;
+  border-radius: 5px;
+  box-shadow: 0 18px 40px #000b, 0 0 25px #d6a34122;
+  transform-origin: 50% -10px;
+  opacity: 0;
+  z-index: 3;
+  will-change: transform;
+}
+
+.photo-card img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  object-position: center;
+  background: #10251e;
+  border-radius: 2px;
+}
+
+.photo-card .caption {
+  color: #392914;
+  font: 17px "Great Vibes", cursive;
+  padding-top: 9px;
+}
+
+.photo-card .hanger {
+  position: absolute;
+  top: -42px;
+  left: 50%;
+  height: 43px;
+  width: 2px;
+  background: linear-gradient(#98763a, #e6c879);
+  transform: translateX(-50%);
+}
+
+.photo-card .clip {
+  position: absolute;
+  top: -48px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 17px;
+  height: 25px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(90deg, #91662b, #f2d38a, #95672b);
+  box-shadow: 0 2px 6px #000;
+}
+
+.photo-card .clip::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 5px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid #62451f;
+  border-radius: 50%;
+}
+
+.photo-card::after {
+  content: "";
+  position: absolute;
+  inset: 11px 11px 17px;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, #fff8df66 50%, transparent 65%);
+  transform: translateX(-150%);
+  animation: photoShine 1.8s ease 1.3s forwards;
+}
+
+@keyframes photoShine {
+  to { transform: translateX(150%); }
+}
+
+/* ENTRY ANIMATIONS */
+
+.group-photo-card.enter-left,
+.photo-card.enter-left {
+  animation: enterLeft 1.7s cubic-bezier(.16,.8,.25,1) forwards;
+}
+
+.group-photo-card.enter-right,
+.photo-card.enter-right {
+  animation: enterRight 1.7s cubic-bezier(.16,.8,.25,1) forwards;
+}
+
+@keyframes enterLeft {
+  0% {
+    opacity: 0;
+    transform: translate(-120vw,-70px) rotate(-35deg) scale(.5);
+    filter: blur(15px);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(20px,0) rotate(8deg) scale(1.04);
+    filter: blur(0);
+  }
+  85% { transform: translate(-8px,0) rotate(-5deg) scale(1); }
+  100% { opacity: 1; transform: translate(0,0) rotate(0); filter: blur(0); }
+}
+
+@keyframes enterRight {
+  0% {
+    opacity: 0;
+    transform: translate(120vw,-70px) rotate(35deg) scale(.5);
+    filter: blur(15px);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-20px,0) rotate(-8deg) scale(1.04);
+    filter: blur(0);
+  }
+  85% { transform: translate(8px,0) rotate(5deg) scale(1); }
+  100% { opacity: 1; transform: translate(0,0) rotate(0); filter: blur(0); }
+}
+
+/* KEEP THE FINAL WIND SWING */
+
+.photo-card.swinging,
+.group-photo-card.swinging {
+  animation: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+  transition: transform .08s linear;
+}
+
+/* FINAL MESSAGE */
+
+.final-message {
+  margin-top: 45px;
+  color: var(--gold-light);
+  font: clamp(30px, 6vw, 48px) "Great Vibes", cursive;
+}
 
 footer {
-  padding: 35px 15px;
+  padding: 30px 15px;
   text-align: center;
-  border-top: 1px solid #c9a76544;
-  color: #c9b98f;
+  color: #c4b58d;
   font-size: 11px;
   letter-spacing: 2px;
+  border-top: 1px solid #c6a45f44;
 }
 
-/* RESPONSIVE */
+/* MOBILE */
 
-@media(max-width: 600px) {
-  .hero { padding-top: 125px; }
-  .photo-grid { grid-template-columns: 1fr; }
-  .photo-card img { height: 240px; }
-  .cake-area { transform: scale(.9); }
-  .letter-card p { font-size: 13px; }
+@media(max-width: 650px) {
+  .hero { padding-top: 130px; }
   .light-string { height: 90px; }
+
+  .wall { gap: 48px; padding-left: 5px; padding-right: 5px; }
+  .group-photo-card { width: min(300px, 78vw); margin-top: 30px; }
+  .group-photo-card .group-caption { font-size: 21px; bottom: -42px; }
+
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 55px 12px;
+    padding: 5px 2px 20px;
+  }
+
+  .photo-card { width: 100%; padding: 7px 7px 12px; }
+  .photo-card img { height: 190px; }
+  .photo-card .caption { font-size: 14px; }
+  .photo-card .hanger { top: -35px; height: 36px; }
+  .photo-card .clip { top: -41px; }
+
+  .letter-card p { font-size: 13px; }
+
+  .main-btn, .letter-btn, .unlock-btn {
+    padding: 15px 22px;
+    font-size: 11px;
+  }
 }
 
+@media(prefers-reduced-motion: reduce) {
+  .light-string, .bulb, .snowflake, .garland {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
 </style>
 </head>
 
@@ -594,78 +1053,81 @@ footer {
 
 <div class="glow one"></div>
 <div class="glow two"></div>
+
 <div id="snow"></div>
 <canvas id="fireworks"></canvas>
 
-<!-- CHRISTMAS LIGHTS -->
+<!-- TOP CHRISTMAS LIGHTS -->
+
 <div class="light-string">
 <svg viewBox="0 0 1200 130" preserveAspectRatio="none">
-  <path class="wire" d="M0 10 Q300 120 600 35 T1200 10"/>
-  <circle class="bulb" cx="100" cy="48" r="6" fill="#ff5555" style="color:#ff5555"/>
-  <circle class="bulb" cx="220" cy="77" r="6" fill="#ffe58a" style="color:#ffe58a"/>
-  <circle class="bulb" cx="350" cy="91" r="6" fill="#7dffb0" style="color:#7dffb0"/>
-  <circle class="bulb" cx="480" cy="73" r="6" fill="#ff5555" style="color:#ff5555"/>
-  <circle class="bulb" cx="600" cy="35" r="6" fill="#ffe58a" style="color:#ffe58a"/>
-  <circle class="bulb" cx="730" cy="18" r="6" fill="#7dffb0" style="color:#7dffb0"/>
-  <circle class="bulb" cx="850" cy="15" r="6" fill="#ff5555" style="color:#ff5555"/>
-  <circle class="bulb" cx="980" cy="25" r="6" fill="#ffe58a" style="color:#ffe58a"/>
-  <circle class="bulb" cx="1100" cy="17" r="6" fill="#7dffb0" style="color:#7dffb0"/>
+  <path class="wire" d="M0 8 Q300 100 600 45 T1200 8"/>
+  <circle class="bulb" cx="80" cy="38" r="7" fill="#e8c36a" color="#e8c36a"/>
+  <circle class="bulb" cx="190" cy="64" r="7" fill="#a83245" color="#a83245"/>
+  <circle class="bulb" cx="300" cy="77" r="7" fill="#36bd76" color="#36bd76"/>
+  <circle class="bulb" cx="410" cy="72" r="7" fill="#e8c36a" color="#e8c36a"/>
+  <circle class="bulb" cx="520" cy="55" r="7" fill="#a83245" color="#a83245"/>
+  <circle class="bulb" cx="630" cy="42" r="7" fill="#36bd76" color="#36bd76"/>
+  <circle class="bulb" cx="740" cy="35" r="7" fill="#e8c36a" color="#e8c36a"/>
+  <circle class="bulb" cx="850" cy="35" r="7" fill="#a83245" color="#a83245"/>
+  <circle class="bulb" cx="960" cy="29" r="7" fill="#36bd76" color="#36bd76"/>
+  <circle class="bulb" cx="1070" cy="16" r="7" fill="#e8c36a" color="#e8c36a"/>
+  <circle class="bulb" cx="1160" cy="9" r="7" fill="#a83245" color="#a83245"/>
 </svg>
 </div>
 
 <!-- HERO -->
+
 <section class="hero">
   <div class="crown">👑</div>
-  <div class="royal-tag">A SPECIAL CELEBRATION</div>
-  <h1>HAPPY BIRTHDAY</h1>
-  <p class="subtitle">TO OUR ONE & ONLY PRAMOD SIR ❤️</p>
+  <div class="royal-tag">A ROYAL CELEBRATION</div>
+
+  <h1>HAPPY BIRTHDAY<br>PRAMOD SIR</h1>
+
+  <p class="subtitle">TODAY IS ALL ABOUT YOU ✨</p>
 
   <div class="cake-area">
-    <div class="candle">
-      <div class="flame"></div>
-    </div>
-    <div class="candle">
-      <div class="flame"></div>
-    </div>
-    <div class="candle">
-      <div class="flame"></div>
-    </div>
     <div class="cake">
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
+      <div class="candle"><div class="flame"></div></div>
       <div class="cake-bottom"></div>
     </div>
   </div>
 
-  <button class="main-btn" id="blowBtn" onclick="blowCandles()">
-    🎂 BLOW THE CANDLES
+  <button class="main-btn" id="blowButton" onclick="blowCandles()">
+    🕯️ BLOW THE CANDLES
   </button>
-  <p class="hint">Make a wish, Sir! ✨</p>
+
+  <p class="hint">Make a wish, Sir. This moment is yours! ✨</p>
 </section>
 
 <!-- LETTER -->
-<section class="letter-section" id="letterSection">
-  <div class="section-label">A LITTLE SOMETHING FROM YOUR TEAM</div>
-  <h2>Dear Pramod Sir ❤️</h2>
 
-  <button class="letter-btn" id="letterBtn" onclick="showLetter()">
-    💌 OPEN YOUR BIRTHDAY LETTER
+<section class="letter-section" id="letterSection">
+  <div class="section-label">A LITTLE SOMETHING FOR YOU</div>
+  <h2>A MESSAGE FROM THE HEART</h2>
+
+  <button class="letter-btn" id="letterButton" onclick="openLetter()">
+    💌 OPEN YOUR SURPRISE LETTER
   </button>
 
   <div class="letter-card" id="letterCard">
+
     <h3>Dear Sir, ❤️😂</h3>
 
-    <p>
-      Sabse pehle toh Happy Birthday Sir! 🎂🥳
-    </p>
+    <p>Sabse pehle toh Happy Birthday Sir! 🎂🥳</p>
 
     <p>
       Aaj ka din special hai kyunki aaj us legend ka birthday hai
-      jo khud TL hain, lekin harkatein kabhi-kabhi team member wali
-      karte hain! 😂
+      jo khud TL hain, lekin harkatein kabhi-kabhi team member
+      wali karte hain! 😂
     </p>
 
     <p>
       Sir, aapki ek khaas baat hai… kaam ke time TL mode ON,
-      aur masti ke time sabse pehle aap hi LINE mein khade milte ho! 🤣
+      aur masti ke time sabse pehle aap hi LINE mein khade
+      milte ho! 🤣
     </p>
 
     <p>
@@ -674,16 +1136,19 @@ footer {
     </p>
 
     <p>
-      Kabhi motivation ke naam par lecture, kabhi mazaak ke naam
-      par beizzati aur kabhi ek hi line mein poori team ki bolti
-      band… ye talent sirf aapke paas hai! 🤭
+      Kabhi motivation ke naam par lecture, kabhi mazaak ke
+      naam par beizzati aur kabhi ek hi line mein poori team
+      ki bolti band… ye talent sirf aapke paas hai! 🤭
     </p>
 
     <p>
-      Lekin sach kahen toh aap jaise TL ke saath kaam karna boring
-      toh bilkul nahi ho sakta. Aapki masti, aapka support aur
-      aapka alag hi andaaz team ke environment ko special banata hai.
+      Lekin sach kahen toh aap jaise TL ke saath kaam karna
+      boring toh bilkul nahi ho sakta. Aapki masti, aapka
+      support aur aapka alag hi andaaz team ke environment
+      ko special banata hai.
     </p>
+
+    <p><strong>Aapke liye kuch lines:</strong></p>
 
     <p class="poem">
       Roasting mein aapka naam top par rahe,<br>
@@ -694,125 +1159,50 @@ footer {
 
     <p>
       Bhagwan kare aapki life mein khushiyan unlimited ho,
-      success double ho aur problems aapse utni hi door rahein
-      jitna month-end mein targets humse door bhaagte hain! 🤣
+      success double ho aur problems aapse utni hi door
+      rahein jitna month-end mein targets humse door
+      bhaagte hain! 🤣
     </p>
 
     <p>
-      Aur haan Sir, aaj ke din aapko roast karne ka haq hum bhi
-      rakhte hain… kyunki aaj aap TL nahi, birthday boy hain! 😂👑
+      Aur haan Sir, aaj ke din aapko roast karne ka haq
+      hum bhi rakhte hain… kyunki aaj aap TL nahi,
+      birthday boy hain! 😂👑
     </p>
 
-    <div class="birthday-title">
-      HAPPY BIRTHDAY TO OUR ONE AND ONLY ROAST MASTER TL! 🔥❤️
-    </div>
+    <h3 class="birthday-title">
+      HAPPY BIRTHDAY TO OUR ONE AND ONLY<br>
+      <span style="color:#f2c77d;">ROAST MASTER TL! 🔥❤️</span>
+    </h3>
 
-    <p>
-      Aise hi haste rahiye, hasate rahiye aur team ki band bajate rahiye!
+    <p style="text-align:center;">
+      Aise hi haste rahiye, hasate rahiye aur team ki
+      band bajate rahiye!
     </p>
 
-    <p class="sign">
+    <div class="sign">
       With lots of respect, masti & unlimited complaints,<br>
       Your Team ❤️
-    </p>
+    </div>
+
   </div>
 
   <div class="unlock-wrap" id="unlockWrap">
-    <button class="unlock-btn" onclick="unlockMemories()">
-      ✨ UNLOCK TEAM MEMORIES ✨
+    <button class="unlock-btn" id="unlockButton" onclick="unlockMemories()">
+      ✨ UNLOCK THE MEMORIES ✨
     </button>
   </div>
 </section>
 
-<!-- CINEMATIC TRANSITION -->
+<!-- CINEMATIC -->
+
 <div class="cinematic" id="cinematic">
   <div class="light-sweep"></div>
   <div class="cinema-title">
-    SOME MEMORIES ARE FOREVER ❤️
+    SOME MEMORIES<br>ARE PRICELESS ✨
   </div>
 </div>
-
-<!-- GALLERY -->
-<section class="gallery-section" id="gallery">
-  <div class="section-label">OUR SPECIAL MOMENTS</div>
-  <h2>TEAM AVNIT MEMORIES</h2>
-  <p class="gallery-subtitle">ONE TEAM • MANY MEMORIES • UNLIMITED MASTI</p>
-
-  <div class="group-photo-card">
-    <div class="circle-frame">
-      <img
-        src="Screenshot%202026-12-25%20170120.png"
-        alt="Our Team Group Photo"
-        onerror="this.onerror=null;this.src='Screenshot 2026-12-25 170120.png';"
-      >
-    </div>
-    <p>❤️ OUR CRAZY TEAM ❤️</p>
-  </div>
-
-  <div class="photo-grid">
-
-    <div class="photo-card">
-      <img src="WhatsApp Image 2026-12-25 at 10.43.20 AM.jpeg" alt="Team Memory 1">
-      <p>Beautiful Moments ✨</p>
-    </div>
-
-    <div class="photo-card">
-      <img src="WhatsApp Image 2026-12-25 at 10.43.21 AM.jpeg" alt="Team Memory 2">
-      <p>Unforgettable Smiles ❤️</p>
-    </div>
-
-    <div class="photo-card">
-      <img src="pic 2.jpeg" alt="Team Memory 3">
-      <p>Team Bonding 🤝</p>
-    </div>
-
-    <div class="photo-card">
-      <img src="pic 3.jpeg" alt="Team Memory 4">
-      <p>Unlimited Masti 😂</p>
-    </div>
-
-  </div>
-
-  <div class="gallery-footer">
-    Together we work, together we laugh, together we celebrate! ❤️
-  </div>
-</section>
-
-<footer>
-  MADE WITH ❤️ BY TEAM AVNIT | HAPPY BIRTHDAY PRAMOD SIR
-</footer>
-<!-- AUDIO -->
-<audio id="birthdayMusic" preload="auto">
-  <source src="HAPPY BIRTHDAY TO YOU  PIANO INSTRUMENTAL  BEST HAPPY BITHDAY MUSIC 2021 - Benote (1).mp3" type="audio/mpeg">
-</audio>
-
-<audio id="fireworkSound" preload="auto">
-  <source src="fixtheaudio-fireworks-finale-blast-250791.mp3" type="audio/mpeg">
-</audio>
-
-<audio id="whistleSound" preload="auto">
-  <source src="alex_jauk-firework-whistle-190306.mp3" type="audio/mpeg">
-</audio>
-
-<audio id="explosionSound" preload="auto">
-  <source src="alex_jauk-firework-explosion-with-echo-147321.mp3" type="audio/mpeg">
-</audio>
-
 <script>
-/* SNOW */
-
-const snow = document.getElementById("snow");
-
-for (let i = 0; i < 65; i++) {
-  const flake = document.createElement("div");
-  flake.className = "snowflake";
-  flake.textContent = "❄";
-  flake.style.left = Math.random() * 100 + "%";
-  flake.style.fontSize = (8 + Math.random() * 13) + "px";
-  flake.style.animationDuration = (7 + Math.random() * 12) + "s";
-  flake.style.animationDelay = (Math.random() * 10) + "s";
-  snow.appendChild(flake);
-}
 
 /* CANDLE BLOW */
 
@@ -824,143 +1214,82 @@ function blowCandles() {
   candlesBlown = true;
 
   document.querySelectorAll(".flame").forEach((flame, index) => {
-    setTimeout(() => flame.classList.add("out"), index * 150);
+    setTimeout(() => flame.classList.add("out"), index * 180);
   });
 
-  const button = document.getElementById("blowBtn");
+  const button = document.getElementById("blowButton");
   button.textContent = "✨ WISH GRANTED!";
   button.disabled = true;
 
-  const music = document.getElementById("birthdayMusic");
-  music.volume = 0.8;
-  music.play().catch(() => {});
+  // Birthday music starts when candles are blown
+  music.volume = 0.65;
+  music.play().catch(error => console.log("Music playback:", error));
 
-  startFireworks();
+  // Fireworks with sound effects
+  startFinale();
 
   setTimeout(() => {
     document.getElementById("letterSection").scrollIntoView({
-      behavior: "smooth"
+      behavior: "smooth",
+      block: "center"
     });
   }, 1800);
 }
 
-/* FIREWORKS */
+/* OPEN BIRTHDAY LETTER */
 
-const canvas = document.getElementById("fireworks");
-const ctx = canvas.getContext("2d");
-
-let particles = [];
-let fireworksRunning = false;
-
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-
-resizeCanvas();
-window.addEventListener("resize", resizeCanvas);
-
-function createFirework() {
-  const x = Math.random() * canvas.width;
-  const y = Math.random() * canvas.height * 0.55;
-
-  const colors = ["#ffe7a3", "#ff647b", "#8dffbd", "#fff4d1"];
-
-  for (let i = 0; i < 55; i++) {
-    const angle = Math.PI * 2 * i / 55;
-    const speed = 1 + Math.random() * 5;
-
-    particles.push({
-      x, y,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      life: 70,
-      color: colors[Math.floor(Math.random() * colors.length)]
-    });
-  }
-}
-
-function animateFireworks() {
-  if (!fireworksRunning && particles.length === 0) {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    return;
-  }
-
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  particles.forEach((p) => {
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vy += 0.035;
-    p.life--;
-
-    ctx.globalAlpha = Math.max(0, p.life / 70);
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
-    ctx.fill();
-  });
-
-  ctx.globalAlpha = 1;
-  particles = particles.filter(p => p.life > 0);
-
-  requestAnimationFrame(animateFireworks);
-}
-
-function startFireworks() {
-  if (fireworksRunning) return;
-
-  fireworksRunning = true;
-  animateFireworks();
-
-  const fireworkSound = document.getElementById("fireworkSound");
-  fireworkSound.volume = 0.5;
-  fireworkSound.play().catch(() => {});
-
-  const interval = setInterval(() => {
-    createFirework();
-  }, 350);
-
-  setTimeout(() => {
-    clearInterval(interval);
-    fireworksRunning = false;
-  }, 5000);
-}
-
-/* LETTER */
-
-function showLetter() {
-  const card = document.getElementById("letterCard");
-  const button = document.getElementById("letterBtn");
+function openLetter() {
+  const letter = document.getElementById("letterCard");
+  const button = document.getElementById("letterButton");
   const unlock = document.getElementById("unlockWrap");
 
-  card.classList.add("show");
+  letter.classList.add("show");
   button.style.display = "none";
 
   setTimeout(() => {
     unlock.classList.add("show");
-  }, 900);
+  }, 800);
 
   setTimeout(() => {
-    card.scrollIntoView({ behavior: "smooth", block: "center" });
-  }, 200);
+    letter.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }, 300);
 }
 
-/* CINEMATIC MEMORY REVEAL */
+/* UNLOCK MEMORIES */
+
+let memoriesUnlocked = false;
 
 function unlockMemories() {
-  const cinema = document.getElementById("cinematic");
+  if (memoriesUnlocked) return;
 
+  memoriesUnlocked = true;
+
+  const cinema = document.getElementById("cinematic");
+  const unlockButton = document.getElementById("unlockButton");
+
+  unlockButton.disabled = true;
   cinema.classList.add("active");
 
-  for (let i = 0; i < 65; i++) {
+  // Golden magical particles
+  for (let i = 0; i < 75; i++) {
     const particle = document.createElement("div");
-    particle.className = "magic-particle";
 
+    particle.className = "magic-particle";
     particle.style.left = Math.random() * 100 + "%";
     particle.style.top = Math.random() * 100 + "%";
-    particle.style.setProperty("--dx", (Math.random() * 500 - 250) + "px");
-    particle.style.setProperty("--dy", (Math.random() * 500 - 250) + "px");
+
+    particle.style.setProperty(
+      "--dx",
+      (Math.random() * 600 - 300) + "px"
+    );
+
+    particle.style.setProperty(
+      "--dy",
+      (Math.random() * 600 - 300) + "px"
+    );
 
     cinema.appendChild(particle);
   }
@@ -968,39 +1297,94 @@ function unlockMemories() {
   setTimeout(() => {
     cinema.classList.remove("active");
 
-    document.getElementById("gallery").classList.add("show");
+    const gallery = document.getElementById("gallery");
+    gallery.classList.add("show");
 
-    startPhotoReveal();
+    revealPhotos();
 
-    document.getElementById("gallery").scrollIntoView({
-      behavior: "smooth"
+    gallery.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
     });
-  }, 2600);
+
+  }, 2700);
 }
 
-/* PHOTO TRANSITIONS */
+/* CINEMATIC PHOTO ARRANGEMENT */
 
-function startPhotoReveal() {
-  const cards = [
-    document.querySelector(".group-photo-card"),
-    ...document.querySelectorAll(".photo-card")
-  ];
+function revealPhotos() {
+  const groupPhoto = document.querySelector(".group-photo-card");
+  const photos = document.querySelectorAll(".photo-card");
 
-  cards.forEach((card, index) => {
+  groupPhoto.classList.add("enter-left");
+
+  photos.forEach((photo, index) => {
     setTimeout(() => {
-      card.classList.add("visible");
-    }, index * 450);
+      if (index % 2 === 0) {
+        photo.classList.add("enter-left");
+      } else {
+        photo.classList.add("enter-right");
+      }
+    }, 900 + index * 650);
   });
+
+  setTimeout(() => {
+    groupPhoto.classList.add("swinging");
+
+    photos.forEach(photo => {
+      photo.classList.add("swinging");
+    });
+
+    startGentleSwing();
+  }, 4000);
 }
 
-/* IMAGE ERROR CHECK */
+/* GENTLE PHOTO SWING */
+
+function startGentleSwing() {
+  const cards = document.querySelectorAll(
+    ".group-photo-card.swinging, .photo-card.swinging"
+  );
+
+  let angle = 0;
+  let direction = 1;
+
+  function swing() {
+    if (!document.getElementById("gallery").classList.contains("show")) {
+      return;
+    }
+
+    angle += direction * 0.035;
+
+    if (angle > 2.2 || angle < -2.2) {
+      direction *= -1;
+    }
+
+    cards.forEach((card, index) => {
+      const offset = Math.sin(angle + index * 0.8) * 1.3;
+      card.style.transform = `rotate(${offset}deg)`;
+    });
+
+    requestAnimationFrame(swing);
+  }
+
+  swing();
+}
+
+/* CHECK IMAGE LOADING */
 
 document.querySelectorAll(
-  ".photo-card img, .group-photo-card img"
-).forEach((img) => {
+  ".group-photo-card img, .photo-card img"
+).forEach(img => {
+
   img.addEventListener("error", () => {
-    console.warn("Image not found:", img.getAttribute("src"));
+    console.error("Image not found:", img.src);
   });
+
+  img.addEventListener("load", () => {
+    console.log("Image loaded:", img.src);
+  });
+
 });
 
 </script>
