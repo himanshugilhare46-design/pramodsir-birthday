@@ -8,155 +8,89 @@
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-
 html{scroll-behavior:smooth}
+body{background:#050505;color:white;font-family:Georgia,serif;overflow-x:hidden}
 
-body{
-  background:#050505;
-  color:#fff;
-  font-family:Georgia,serif;
-  overflow-x:hidden;
-}
-
-#fireworks{
-  position:fixed;
-  inset:0;
-  width:100%;
-  height:100%;
-  z-index:0;
-  pointer-events:none;
-}
-
-.hero,section,footer{
-  position:relative;
-  z-index:1;
-}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero,section,footer{position:relative;z-index:1}
 
 .hero{
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:35px 15px;
-  background:radial-gradient(circle,#30230b 0%,#100d08 48%,#050505 100%);
+min-height:100vh;display:flex;flex-direction:column;align-items:center;
+justify-content:center;text-align:center;padding:35px 15px;
+background:radial-gradient(circle,#30230b 0%,#100d08 50%,#050505 100%);
 }
 
-.gold{
-  color:#f5c75e;
-  text-shadow:0 0 18px #d99b27;
-}
-
-.eyebrow{
-  letter-spacing:4px;
-  font-size:13px;
-  color:#e8bd5b;
-}
-
-h1{
-  font-size:clamp(38px,8vw,85px);
-  margin:16px 0;
-}
-
-.subtitle{
-  font-size:clamp(15px,3vw,21px);
-  color:#ddd;
-}
-
-.cake{
-  font-size:100px;
-  margin:22px 0;
-  animation:bounce 2s infinite;
-}
-
-@keyframes bounce{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-12px)}
-}
+.gold{color:#f5c75e;text-shadow:0 0 18px #d99b27}
+.eyebrow{letter-spacing:4px;font-size:13px;color:#e8bd5b}
+h1{font-size:clamp(38px,8vw,85px);margin:16px 0}
+.subtitle{font-size:clamp(15px,3vw,21px);color:#ddd}
 
 button{
-  border:1px solid #e8bd5b;
-  background:linear-gradient(135deg,#f9d879,#b78625);
-  color:#090909;
-  padding:14px 24px;
-  border-radius:30px;
-  font-weight:bold;
-  cursor:pointer;
-  margin:9px;
-  font-size:14px;
-  transition:.3s;
+border:1px solid #e8bd5b;
+background:linear-gradient(135deg,#f9d879,#b78625);
+color:#090909;padding:14px 24px;border-radius:30px;
+font-weight:bold;cursor:pointer;margin:9px;font-size:14px;
+transition:.3s;
+}
+button:hover{transform:scale(1.06);box-shadow:0 0 20px #d99b27}
+button:disabled{opacity:.6;cursor:not-allowed}
+
+.cake{margin:25px 0;position:relative;width:150px;height:125px;display:flex;justify-content:center;align-items:flex-end}
+.cake-body{
+width:110px;height:75px;position:absolute;bottom:0;border-radius:12px 12px 20px 20px;
+background:linear-gradient(#ffe3a0 0 30%,#e9a46e 31% 70%,#bd754c 71%);
+box-shadow:0 8px 20px #0008;
+}
+.cake-body:before{content:"";position:absolute;top:0;width:100%;height:18px;border-radius:50%;background:#fff0c6}
+.candles{position:absolute;bottom:72px;display:flex;gap:20px;z-index:2}
+.candle{width:9px;height:38px;border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 5px,#e8a4a4 5px 10px);position:relative}
+.flame{
+position:absolute;width:12px;height:18px;
+background:radial-gradient(ellipse at 50% 70%,#fff5a0,#ffb21e 55%,#ff5c00);
+border-radius:50% 50% 40% 40%;top:-19px;left:-1px;
+animation:flicker .3s infinite alternate;box-shadow:0 0 15px #ffb52b;
+}
+@keyframes flicker{from{transform:scale(.9) rotate(-5deg)}to{transform:scale(1.1) rotate(5deg)}}
+.cake.blown .flame{display:none}
+
+#message{color:#f6d47f;font-size:19px;margin-top:18px;min-height:28px}
+
+section{padding:75px 20px;text-align:center;background:rgba(5,5,5,.88)}
+h2{font-size:clamp(27px,5vw,40px);margin-bottom:30px}
+
+#letterSection{min-height:100vh;scroll-margin-top:10px;background:radial-gradient(circle,#20180a,#050505 75%)}
+
+#surpriseStage{
+position:relative;max-width:1100px;min-height:720px;margin:auto;
+display:flex;justify-content:center;align-items:center;isolation:isolate;
 }
 
-button:hover{
-  transform:scale(1.06);
-  box-shadow:0 0 20px #d99b27;
+#surpriseLetter{
+position:relative;z-index:3;width:min(650px,95%);padding:30px;
+background:linear-gradient(145deg,#211a0d,#100e09);
+border:1px solid #c69b43;border-radius:18px;line-height:1.9;font-size:17px;
+box-shadow:0 0 35px #a77b2730;
+opacity:0;transform:translateY(30px) scale(.92);
+transition:opacity 1s ease,transform 1s ease;pointer-events:none;
 }
+#surpriseLetter.show{opacity:1;transform:translateY(0) scale(1)}
 
-section{
-  padding:75px 20px;
-  text-align:center;
-  background:rgba(5,5,5,.82);
+.flying-photo{
+position:absolute;width:120px;height:150px;object-fit:cover;
+border:4px solid #dcb75d;border-radius:12px;box-shadow:0 12px 30px #000;
+opacity:0;z-index:2;
+transition:opacity 1s ease,transform 1.3s cubic-bezier(.2,.8,.2,1);
 }
+.flying-photo.show{opacity:1}
+.flying-photo:hover{z-index:5;transform:scale(1.12) rotate(0deg)!important}
 
-h2{
-  font-size:clamp(27px,5vw,40px);
-  margin-bottom:30px;
-}
+footer{padding:35px;text-align:center;color:#c9a34d;background:#050505}
 
-.letter{
-  max-width:760px;
-  margin:auto;
-  padding:30px;
-  background:linear-gradient(145deg,#211a0d,#100e09);
-  border:1px solid #a77b27;
-  border-radius:18px;
-  line-height:1.9;
-  font-size:17px;
-  box-shadow:0 0 30px #a77b2720;
-}
-
-.gallery{
-  max-width:1150px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:18px;
-}
-
-.gallery img{
-  width:100%;
-  height:270px;
-  object-fit:cover;
-  border:2px solid #bd913b;
-  border-radius:13px;
-  transition:.35s;
-  background:#17130a;
-}
-
-.gallery img:hover{
-  transform:scale(1.04);
-  box-shadow:0 0 25px #d9a438;
-}
-
-#message{
-  color:#f6d47f;
-  font-size:19px;
-  margin-top:18px;
-  min-height:28px;
-}
-
-footer{
-  padding:35px;
-  text-align:center;
-  color:#c9a34d;
-  background:#050505;
-}
-
-@media(max-width:600px){
-  .letter{padding:22px;font-size:15px}
-  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .gallery img{height:190px}
+@media(max-width:650px){
+.hero{min-height:100svh}
+#surpriseStage{min-height:900px;align-items:flex-start;padding-top:210px}
+#surpriseLetter{padding:22px;font-size:15px}
+.flying-photo{width:85px;height:110px}
 }
 </style>
 </head>
@@ -167,521 +101,359 @@ footer{
 
 <div class="hero">
 
-  <p class="eyebrow">A SPECIAL DAY FOR A SPECIAL PERSON</p>
+<p class="eyebrow">A SPECIAL DAY FOR A SPECIAL PERSON</p>
+<h1 class="gold">HAPPY BIRTHDAY</h1>
+<h1>PRAMOD SIR 👑</h1>
+<p class="subtitle">The Boss • The Legend • The Ultimate Roaster</p>
 
-  <h1 class="gold">HAPPY BIRTHDAY</h1>
-
-  <h1>PRAMOD SIR 👑</h1>
-
-  <p class="subtitle">
-    The Boss • The Legend • The Ultimate Roaster
-  </p>
-
-  <div class="cake">🎂</div>
-
-  <div>
-    <button onclick="enableSound()">🔊 ENABLE SOUND</button>
-    <button onclick="blowCandles()">🕯️ BLOW THE CANDLES</button>
-    <button onclick="startFinale()">🎆 GRAND FIREWORKS</button>
+<div class="cake" id="cake">
+  <div class="candles">
+    <div class="candle"><div class="flame"></div></div>
+    <div class="candle"><div class="flame"></div></div>
+    <div class="candle"><div class="flame"></div></div>
   </div>
+  <div class="cake-body"></div>
+</div>
 
-  <div id="message"></div>
+<div>
+<button onclick="enableSound()">🔊 ENABLE MUSIC</button>
+<button id="blowButton" onclick="blowCandles()">🕯️ BLOW THE CANDLES</button>
+</div>
 
-  <p style="margin-top:25px;color:#b99a5c">
-    Scroll Down For Special Memories ↓
-  </p>
+<div id="message"></div>
+<p style="margin-top:25px;color:#b99a5c">Your Special Surprise Awaits ↓</p>
 
 </div>
 
-<section>
+<section id="letterSection">
 
-  <h2 class="gold">A LETTER FOR OUR TL 💌</h2>
+<h2 class="gold">A SPECIAL SURPRISE FOR YOU 💌</h2>
 
-  <div class="letter">
+<button id="openLetter" onclick="openSurprise()">
+💌 OPEN YOUR SURPRISE LETTER
+</button>
 
-    Dear Pramod Sir,<br><br>
+<div id="surpriseStage">
 
-    Aap sirf hamare Team Leader nahi,
-    hamari team ke asli Rockstar ho! 👑<br><br>
+<div id="surpriseLetter">
+Dear Pramod Sir,<br><br>
 
-    Kabhi motivation, kabhi daant,
-    aur kabhi aise roast karte ho ki
-    banda khud ko hi serious lena chhod de! 😂<br><br>
+Aap sirf hamare Team Leader nahi,
+hamari team ke asli Rockstar ho! 👑<br><br>
 
-    Jokes apart, thank you for guiding us,
-    supporting us and making work memorable.<br><br>
+Kabhi motivation, kabhi daant,
+aur kabhi aise roast karte ho ki
+banda khud ko hi serious lena chhod de! 😂<br><br>
 
-    Aapki leadership, guidance aur support
-    hamare liye bahut special hai.<br><br>
+Jokes apart, thank you for guiding us,
+supporting us and making work memorable.<br><br>
 
-    May your life be full of happiness,
-    success, laughter and unlimited achievements.<br><br>
+Aapki leadership, guidance aur support
+hamare liye bahut special hai.<br><br>
 
-    <span class="gold">
-      Happy Birthday, Boss! ❤️
-    </span>
+May your life be full of happiness,
+success, laughter and unlimited achievements.<br><br>
 
-  </div>
+<span class="gold">Happy Birthday, Boss! ❤️</span>
+</div>
 
-</section>
-
-<section>
-
-  <h2 class="gold">THE GOLDEN MEMORIES 📸</h2>
-
-  <div class="gallery" id="gallery"></div>
-
+</div>
 </section>
 
 <footer>
-
-  Made with ❤️ by Your Team
-
-  <p class="gold" style="margin-top:12px">
-    Once a Rockstar, Always a Rockstar 👑
-  </p>
-
+Made with ❤️ by Your Team
+<p class="gold" style="margin-top:12px">Once a Rockstar, Always a Rockstar 👑</p>
 </footer>
 
-<!-- AUDIO FILES: all are in the repository root -->
+<!-- BACKGROUND BIRTHDAY MUSIC -->
 
-<audio id="whistle"
-src="alex_jauk-firework-whistle-190306.mp3"
-preload="auto"></audio>
+<audio id="birthdayMusic"
+src="HAPPY BIRTHDAY TO YOU  PIANO INSTRUMENTAL  BEST HAPPY BITHDAY MUSIC 2021 - Benote (1).mp3"
+loop preload="auto"></audio>
 
-<audio id="explosion"
-src="alex_jauk-firework-explosion-with-echo-147321.mp3"
-preload="auto"></audio>
+<!-- FIREWORK SOUNDS -->
 
-<audio id="finale"
-src="fixtheaudio-fireworks-finale-blast-250791.mp3"
-preload="auto"></audio>
+<audio id="whistle" src="alex_jauk-firework-whistle-190306.mp3" preload="auto"></audio>
+<audio id="explosion" src="alex_jauk-firework-explosion-with-echo-147321.mp3" preload="auto"></audio>
+<audio id="finale" src="fixtheaudio-fireworks-finale-blast-250791.mp3" preload="auto"></audio>
 
 <script>
 
-// ===================================
-// PHOTO GALLERY
-// ===================================
-
-const photos = [
+// PHOTO LIST
+const photos=[
 "WhatsApp Image 2026-12-25 at 10.43.20 AM.jpeg",
 "WhatsApp Image 2026-12-25 at 10.43.21 AM.jpeg",
-"pic 10.jpeg",
-"pic 9.jpeg",
-"pic 8.jpeg",
-"pic 7.jpeg",
-"pic 6.jpeg",
-"pic 5.jpeg",
-"pic 4.jpeg",
-"pic 3.jpeg",
-"pic 2.jpeg",
-"pic 12.jpeg",
-"pic 11.jpeg"
+"pic 10.jpeg","pic 9.jpeg","pic 8.jpeg",
+"pic 7.jpeg","pic 6.jpeg","pic 5.jpeg",
+"pic 4.jpeg","pic 3.jpeg","pic 2.jpeg",
+"pic 12.jpeg","pic 11.jpeg"
 ];
 
-const gallery = document.getElementById("gallery");
-
-photos.forEach((photo,i)=>{
-  const img=document.createElement("img");
-  img.src=photo;
-  img.alt="Birthday memory "+(i+1);
-  img.loading="lazy";
-
-  img.onerror=()=>{
-    img.style.display="none";
-  };
-
-  gallery.appendChild(img);
-});
-
-
-// ===================================
-// SOUND SYSTEM
-// ===================================
-
+// MUSIC
 let soundEnabled=false;
 
-function playSound(id){
-  if(!soundEnabled)return;
-
-  const audio=document.getElementById(id);
-
-  if(audio){
-    audio.currentTime=0;
-    audio.play().catch(()=>{});
-  }
-}
-
 function enableSound(){
-
-  soundEnabled=true;
-
-  const audio=document.getElementById("whistle");
-
-  audio.play().then(()=>{
-    audio.pause();
-    audio.currentTime=0;
-  }).catch(()=>{});
-
-  document.getElementById("message").innerText=
-  "Sound Enabled! Let the celebration begin! 🔊";
+soundEnabled=true;
+const music=document.getElementById("birthdayMusic");
+music.volume=.35;
+music.play().catch(()=>{});
+document.getElementById("message").innerText="🎹 Birthday Piano Music Playing! ❤️";
 }
 
-
-// ===================================
-// CANDLE CELEBRATION
-// ===================================
-
-let candlesBlown=false;
-
-function blowCandles(){
-
-  if(candlesBlown)return;
-
-  candlesBlown=true;
-
-  document.querySelector(".cake").innerText="🎂✨";
-
-  document.getElementById("message").innerText=
-  "Wish maango Pramod Sir! Candles blown! ❤️";
-
-  startFinale();
+function playSound(id){
+if(!soundEnabled)return;
+const audio=document.getElementById(id);
+if(!audio)return;
+audio.currentTime=0;
+audio.play().catch(()=>{});
 }
 
+function stopEffects(){
+["whistle","explosion","finale"].forEach(id=>{
+const a=document.getElementById(id);
+a.pause();
+a.currentTime=0;
+});
+}
 
-// ===================================
-// FIREWORKS ENGINE
-// ===================================
-
+// FIREWORK CANVAS
 const canvas=document.getElementById("fireworks");
 const ctx=canvas.getContext("2d");
-
-let W,H;
-let particles=[];
-let rockets=[];
+let W=0,H=0,particles=[],rockets=[];
 
 function resize(){
-
-  const dpr=Math.min(window.devicePixelRatio||1,2);
-
-  W=window.innerWidth;
-  H=window.innerHeight;
-
-  canvas.width=W*dpr;
-  canvas.height=H*dpr;
-
-  ctx.setTransform(dpr,0,0,dpr,0,0);
+const dpr=Math.min(devicePixelRatio||1,2);
+W=innerWidth;H=innerHeight;
+canvas.width=W*dpr;canvas.height=H*dpr;
+ctx.setTransform(dpr,0,0,dpr,0,0);
 }
-
 resize();
-
 window.addEventListener("resize",resize);
 
 const random=(a,b)=>Math.random()*(b-a)+a;
+const colors=["#ffd166","#ffae00","#ffffff","#ff5e5e","#f5d76e","#ff8c42"];
 
-const colors=[
-  "#ffd166",
-  "#ffae00",
-  "#ffffff",
-  "#ff5e5e",
-  "#f5d76e",
-  "#ff8c42",
-  "#fff1b5"
-];
-
-
-// ===================================
-// SMOKE PARTICLES
-// ===================================
-
-function createSmoke(x,y){
-
-  for(let i=0;i<5;i++){
-
-    particles.push({
-      x:x+random(-5,5),
-      y:y+random(-5,5),
-      vx:random(-.7,.7),
-      vy:random(-1.5,-.3),
-      life:1,
-      decay:random(.008,.016),
-      size:random(5,12),
-      color:"#888888",
-      gravity:-.01,
-      smoke:true
-    });
-  }
+function smoke(x,y){
+for(let i=0;i<3;i++){
+particles.push({
+x:x+random(-5,5),y:y+random(-5,5),
+vx:random(-.6,.6),vy:random(-1.2,-.3),
+life:1,decay:.012,size:random(5,10),
+color:"#999",gravity:-.01,smoke:true
+});
+}
 }
 
-
-// ===================================
-// ROCKET LAUNCH
-// ===================================
+let lastWhistle=0;
 
 function launchRocket(){
-
-  const x=random(W*.12,W*.88);
-
-  rockets.push({
-
-    x:x,
-    y:H+10,
-
-    vx:random(-1.5,1.5),
-    vy:random(-13,-17),
-
-    target:random(H*.16,H*.55),
-
-    trail:[],
-    color:colors[Math.floor(Math.random()*colors.length)]
-
-  });
-
-  playSound("whistle");
+rockets.push({
+x:random(W*.12,W*.88),y:H+10,
+vx:random(-1.5,1.5),vy:random(-13,-17),
+target:random(H*.15,H*.52),
+trail:[],color:colors[Math.floor(Math.random()*colors.length)]
+});
+if(Date.now()-lastWhistle>450){
+playSound("whistle");
+lastWhistle=Date.now();
 }
-
-
-// ===================================
-// FIREWORK BURST
-// ===================================
+}
 
 function burst(x,y,color){
-
-  const count=110;
-
-  for(let i=0;i<count;i++){
-
-    const angle=Math.PI*2*i/count;
-    const speed=random(1.5,7);
-
-    particles.push({
-
-      x:x,
-      y:y,
-
-      vx:Math.cos(angle)*speed,
-      vy:Math.sin(angle)*speed,
-
-      life:1,
-      decay:random(.009,.023),
-
-      color:color,
-      size:random(1.2,3),
-
-      gravity:.055,
-      smoke:false
-
-    });
-  }
-
-  // Golden glitter
-
-  for(let i=0;i<50;i++){
-
-    particles.push({
-
-      x:x,
-      y:y,
-
-      vx:random(-5,5),
-      vy:random(-5,5),
-
-      life:1,
-      decay:random(.008,.02),
-
-      color:"#fff1b5",
-      size:random(1,2.5),
-
-      gravity:.04,
-      smoke:false
-
-    });
-  }
-
-  createSmoke(x,y);
-
-  playSound("explosion");
+for(let i=0;i<100;i++){
+const angle=Math.PI*2*i/100;
+const speed=random(1.5,7);
+particles.push({
+x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+life:1,decay:random(.009,.022),color,
+size:random(1.2,3),gravity:.055,smoke:false
+});
 }
-
-
-// ===================================
-// ANIMATION LOOP
-// ===================================
+for(let i=0;i<35;i++){
+particles.push({
+x,y,vx:random(-5,5),vy:random(-5,5),
+life:1,decay:random(.008,.02),color:"#fff1b5",
+size:random(1,2.5),gravity:.04,smoke:false
+});
+}
+smoke(x,y);
+playSound("explosion");
+}
 
 function animate(){
+ctx.fillStyle="rgba(0,0,0,.18)";
+ctx.fillRect(0,0,W,H);
 
-  ctx.fillStyle="rgba(0,0,0,.18)";
-  ctx.fillRect(0,0,W,H);
+for(let i=rockets.length-1;i>=0;i--){
+const r=rockets[i];
+r.trail.push({x:r.x,y:r.y});
+if(r.trail.length>14)r.trail.shift();
 
-  // ROCKETS
+ctx.beginPath();
+if(r.trail.length){
+ctx.moveTo(r.trail[0].x,r.trail[0].y);
+r.trail.forEach(p=>ctx.lineTo(p.x,p.y));
+}
+ctx.strokeStyle=r.color;
+ctx.lineWidth=2.5;
+ctx.shadowBlur=15;
+ctx.shadowColor=r.color;
+ctx.stroke();
+ctx.shadowBlur=0;
 
-  for(let i=rockets.length-1;i>=0;i--){
+ctx.beginPath();
+ctx.arc(r.x,r.y,3,0,Math.PI*2);
+ctx.fillStyle="#fff";
+ctx.shadowBlur=15;
+ctx.shadowColor=r.color;
+ctx.fill();
+ctx.shadowBlur=0;
 
-    const r=rockets[i];
+r.x+=r.vx;r.y+=r.vy;r.vy+=.12;
+if(Math.random()>.75)smoke(r.x,r.y);
 
-    r.trail.push({x:r.x,y:r.y});
-
-    if(r.trail.length>15){
-      r.trail.shift();
-    }
-
-    // Glowing trail
-
-    ctx.beginPath();
-
-    ctx.moveTo(r.trail[0].x,r.trail[0].y);
-
-    r.trail.forEach(p=>{
-      ctx.lineTo(p.x,p.y);
-    });
-
-    ctx.strokeStyle=r.color;
-    ctx.lineWidth=2.5;
-    ctx.shadowBlur=15;
-    ctx.shadowColor=r.color;
-    ctx.stroke();
-
-    ctx.shadowBlur=0;
-
-    // Rocket head
-
-    ctx.beginPath();
-    ctx.arc(r.x,r.y,3,0,Math.PI*2);
-    ctx.fillStyle="#ffffff";
-    ctx.shadowBlur=15;
-    ctx.shadowColor=r.color;
-    ctx.fill();
-    ctx.shadowBlur=0;
-
-    r.x+=r.vx;
-    r.y+=r.vy;
-    r.vy+=.12;
-
-    if(Math.random()>.7){
-      createSmoke(r.x,r.y);
-    }
-
-    if(r.y<=r.target || r.vy>=0){
-
-      burst(r.x,r.y,r.color);
-
-      rockets.splice(i,1);
-    }
-  }
-
-
-  // PARTICLES
-
-  for(let i=particles.length-1;i>=0;i--){
-
-    const p=particles[i];
-
-    p.vy+=p.gravity;
-    p.x+=p.vx;
-    p.y+=p.vy;
-
-    p.vx*=.985;
-    p.vy*=.985;
-
-    p.life-=p.decay;
-
-    ctx.globalAlpha=Math.max(0,p.life);
-
-    if(p.smoke){
-
-      ctx.fillStyle="rgba(150,150,150,.18)";
-      ctx.shadowBlur=0;
-
-    }else{
-
-      ctx.fillStyle=p.color;
-      ctx.shadowBlur=12;
-      ctx.shadowColor=p.color;
-
-    }
-
-    ctx.beginPath();
-
-    ctx.arc(
-      p.x,
-      p.y,
-      p.smoke?p.size*(1.5-p.life):p.size,
-      0,
-      Math.PI*2
-    );
-
-    ctx.fill();
-
-    if(p.life<=0){
-      particles.splice(i,1);
-    }
-  }
-
-  ctx.globalAlpha=1;
-  ctx.shadowBlur=0;
-
-  requestAnimationFrame(animate);
+if(r.y<=r.target||r.vy>=0){
+burst(r.x,r.y,r.color);
+rockets.splice(i,1);
+}
 }
 
+for(let i=particles.length-1;i>=0;i--){
+const p=particles[i];
+p.vy+=p.gravity;
+p.x+=p.vx;p.y+=p.vy;
+p.vx*=.985;p.vy*=.985;
+p.life-=p.decay;
+
+ctx.globalAlpha=Math.max(0,p.life);
+ctx.fillStyle=p.smoke?"rgba(150,150,150,.18)":p.color;
+ctx.shadowBlur=p.smoke?0:12;
+ctx.shadowColor=p.color;
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.smoke?p.size*(1.5-p.life):p.size,0,Math.PI*2);
+ctx.fill();
+
+if(p.life<=0)particles.splice(i,1);
+}
+
+ctx.globalAlpha=1;
+ctx.shadowBlur=0;
+requestAnimationFrame(animate);
+}
 animate();
 
+// CANDLE BLOW
+let candlesBlown=false,finaleRunning=false;
 
-// ===================================
-// BACKGROUND FIREWORKS
-// ===================================
+function blowCandles(){
+if(candlesBlown)return;
+candlesBlown=true;
 
-setInterval(()=>{
+document.getElementById("cake").classList.add("blown");
+document.getElementById("blowButton").disabled=true;
 
-  if(Math.random()>.35){
-    launchRocket();
-  }
+document.getElementById("message").innerText="WISH MAANGO PRAMOD SIR! 🎂❤️";
 
-},1400);
+// Keep piano music playing
+const music=document.getElementById("birthdayMusic");
+if(soundEnabled)music.play().catch(()=>{});
 
+startFinale();
+}
 
-// ===================================
-// GRAND FINALE
-// ===================================
-
-let finaleRunning=false;
-
+// 5 SECOND FIREWORKS
 function startFinale(){
+if(finaleRunning)return;
+finaleRunning=true;
 
-  if(finaleRunning)return;
+document.getElementById("message").innerText="🎆 GRAND CELEBRATION BEGINS! 🎆";
 
-  finaleRunning=true;
+playSound("finale");
 
-  document.getElementById("message").innerText=
-  "LET THE CELEBRATION BEGIN! 🎆👑";
+const show=setInterval(()=>{
+launchRocket();
+launchRocket();
+if(Math.random()>.5)launchRocket();
+},250);
 
-  playSound("finale");
+setTimeout(()=>{
+clearInterval(show);
 
-  let count=0;
+// Stop all remaining rockets and particles
+rockets=[];
+particles=[];
+stopEffects();
 
-  const interval=setInterval(()=>{
+finaleRunning=false;
 
-    launchRocket();
-    launchRocket();
+document.getElementById("message").innerText="HAPPY BIRTHDAY PRAMOD SIR! 👑";
 
-    if(count%2===0){
-      launchRocket();
-    }
+document.getElementById("letterSection").scrollIntoView({
+behavior:"smooth",block:"start"
+});
 
-    count++;
+},5000);
+}
 
-    if(count>=10){
+// RANDOM PHOTO REVEAL
+let surpriseOpened=false;
 
-      clearInterval(interval);
+function openSurprise(){
+if(surpriseOpened)return;
+surpriseOpened=true;
 
-      finaleRunning=false;
+const stage=document.getElementById("surpriseStage");
+const letter=document.getElementById("surpriseLetter");
+const button=document.getElementById("openLetter");
 
-    }
+button.innerText="❤️ YOUR SPECIAL MEMORIES";
+button.disabled=true;
 
-  },450);
+letter.classList.add("show");
 
+const shuffled=[...photos].sort(()=>Math.random()-.5);
+
+const positions=[
+{left:"1%",top:"3%"},{right:"1%",top:"3%"},
+{left:"2%",top:"35%"},{right:"2%",top:"35%"},
+{left:"3%",bottom:"3%"},{right:"3%",bottom:"3%"},
+{left:"25%",top:"1%"},{right:"25%",top:"1%"},
+{left:"25%",bottom:"1%"},{right:"25%",bottom:"1%"},
+{left:"12%",top:"15%"},{right:"12%",top:"15%"},
+{left:"45%",bottom:"1%"}
+];
+
+const directions=[
+"translate(-220px,-180px) rotate(-35deg)",
+"translate(220px,-180px) rotate(35deg)",
+"translate(-220px,180px) rotate(30deg)",
+"translate(220px,180px) rotate(-30deg)",
+"translateY(-220px) rotate(20deg)",
+"translateY(220px) rotate(-20deg)",
+"translateX(-220px) rotate(-25deg)",
+"translateX(220px) rotate(25deg)"
+];
+
+shuffled.forEach((photo,index)=>{
+const img=document.createElement("img");
+img.src=photo;
+img.alt="Birthday memory "+(index+1);
+img.className="flying-photo";
+
+Object.assign(img.style,positions[index]);
+img.style.transform=directions[Math.floor(Math.random()*directions.length)];
+
+stage.appendChild(img);
+
+setTimeout(()=>{
+img.classList.add("show");
+img.style.transform="translate(0,0) rotate("+(Math.floor(Math.random()*25)-12)+"deg)";
+},150+index*170);
+
+img.onerror=()=>img.remove();
+});
 }
 
 </script>
-
 </body>
 </html>
