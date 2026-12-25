@@ -1,1 +1,287 @@
-html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Rockstar TL</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#050505;color:#fff;
+  font-family:Georgia,serif;overflow-x:hidden;
+}
+canvas{
+  position:fixed;inset:0;pointer-events:none;
+  z-index:5;width:100%;height:100%;
+}
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:30px 15px;
+  background:radial-gradient(circle,#29200b,#080808 65%);
+}
+.gold{color:#f5c75e;text-shadow:0 0 18px #d99b27}
+h1{font-size:clamp(40px,9vw,85px);margin:20px 0}
+.subtitle{font-size:20px;color:#ddd}
+button{
+  border:1px solid #e8bd5b;background:#b78625;color:#090909;
+  padding:14px 25px;border-radius:30px;font-weight:bold;
+  cursor:pointer;margin:12px;font-size:15px;
+}
+button:hover{background:#ffe09a;transform:scale(1.04)}
+section{padding:65px 20px;text-align:center}
+h2{font-size:35px;margin-bottom:25px}
+.cake{font-size:100px;margin:20px}
+.letter{
+  max-width:750px;margin:auto;padding:30px;
+  background:#17130a;border:1px solid #a77b27;
+  border-radius:15px;line-height:1.9;font-size:18px;
+}
+.gallery{
+  max-width:1100px;margin:auto;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+.gallery img{
+  width:100%;height:260px;object-fit:cover;
+  border:2px solid #bd913b;border-radius:12px;
+  transition:.3s;
+}
+.gallery img:hover{transform:scale(1.04)}
+footer{padding:35px;text-align:center;color:#c9a34d}
+#message{color:#f6d47f;font-size:20px;margin-top:15px}
+</style>
+</head>
+
+<body>
+<canvas id="fireworks"></canvas>
+
+<div class="hero">
+  <p class="gold">A SPECIAL DAY FOR A SPECIAL PERSON</p>
+  <h1 class="gold">HAPPY BIRTHDAY</h1>
+  <h1>ROCKSTAR TL 👑</h1>
+  <p class="subtitle">The Boss • The Legend • The Ultimate Roaster</p>
+
+  <div class="cake">🎂</div>
+
+  <button onclick="enableSound()">🔊 ENABLE SOUND</button>
+  <button onclick="blowCandles()">🕯️ BLOW THE CANDLES</button>
+  <button onclick="startFinale()">🎆 GRAND FIREWORKS</button>
+  <div id="message"></div>
+</div>
+
+<section>
+  <h2 class="gold">A LETTER FOR OUR TL 💌</h2>
+  <div class="letter">
+    Dear TL Sir,<br><br>
+    Aap sirf hamare Team Leader nahi,
+    hamari team ke asli Rockstar ho! 👑<br><br>
+    Kabhi motivation, kabhi daant,
+    aur kabhi aise roast karte ho ki
+    banda khud ko hi serious lena chhod de! 😂<br><br>
+    Jokes apart, thank you for guiding us,
+    supporting us and making work memorable.<br><br>
+    May your life be full of happiness,
+    success, laughter and unlimited achievements.<br><br>
+    <span class="gold">Happy Birthday, Boss! ❤️</span>
+  </div>
+</section>
+
+<section>
+  <h2 class="gold">THE GOLDEN MEMORIES 📸</h2>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<footer>
+  Made with ❤️ by Your Team<br>
+  <span class="gold">Once a Rockstar, Always a Rockstar 👑</span>
+</footer>
+
+<audio id="whistle" src="audio/alex_jauk-firework-whistle-190306.mp3"></audio>
+<audio id="explosion" src="audio/alex_jauk-firework-explosion-with-echo-147321.mp3"></audio>
+<audio id="finale" src="audio/fixtheaudio-fireworks-finale-blast-250791.mp3"></audio>
+
+<script>
+// PHOTO GALLERY
+const photos=[
+"WhatsApp Image 2026-12-25 at 10.43.20 AM.jpeg",
+"WhatsApp Image 2026-12-25 at 10.43.21 AM.jpeg",
+"pic 10.jpeg","pic 9.jpeg","pic 8.jpeg",
+"pic 7.jpeg","pic 6.jpeg","pic 5.jpeg",
+"pic 4.jpeg","pic 3.jpeg","pic 2.jpeg",
+"pic 12.jpeg","pic 11.jpeg"
+];
+
+const gallery=document.getElementById("gallery");
+photos.forEach((photo,i)=>{
+  const img=document.createElement("img");
+  img.src="images/"+photo;
+  img.alt="Birthday memory "+(i+1);
+  img.onerror=()=>img.style.display="none";
+  gallery.appendChild(img);
+});
+
+// SOUND UNLOCK
+let soundEnabled=false;
+function enableSound(){
+  soundEnabled=true;
+  document.getElementById("message").innerText="Sound Enabled! 🔊";
+}
+
+// CANDLE BLOW
+function blowCandles(){
+  document.getElementById("message").innerText=
+  "Wish maango Boss! Candles blown! 🎂✨";
+  startFinale();
+}
+
+// FIREWORKS ENGINE
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+let W,H,particles=[],rockets=[],running=true;
+
+function resize(){
+  W=canvas.width=innerWidth*devicePixelRatio;
+  H=canvas.height=innerHeight*devicePixelRatio;
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  W=innerWidth;H=innerHeight;
+}
+resize();addEventListener("resize",resize);
+
+const random=(a,b)=>Math.random()*(b-a)+a;
+const colors=["#ffd166","#ffae00","#ffffff","#ff5e5e","#f5d76e"];
+
+function launchRocket(){
+  rockets.push({
+    x:random(W*.15,W*.85),y:H+10,
+    vx:random(-1.5,1.5),vy:random(-12,-16),
+    target:random(H*.15,H*.55),
+    trail:[]
+  });
+  if(soundEnabled){
+    const audio=document.getElementById("whistle");
+    audio.currentTime=0;
+    audio.play().catch(()=>{});
+  }
+}
+
+function burst(x,y){
+  const color=colors[Math.floor(Math.random()*colors.length)];
+  const count=100;
+  for(let i=0;i<count;i++){
+    const angle=Math.PI*2*i/count;
+    const speed=random(1.5,7);
+    particles.push({
+      x,y,
+      vx:Math.cos(angle)*speed,
+      vy:Math.sin(angle)*speed,
+      life:1,maxLife:random(45,90),
+      color,size:random(1,3),
+      gravity:.055,
+      glitter:Math.random()>.65
+    });
+  }
+
+  // Extra golden glitter
+  for(let i=0;i<35;i++){
+    particles.push({
+      x,y,vx:random(-4,4),vy:random(-5,3),
+      life:1,maxLife:random(50,100),
+      color:"#fff1b5",size:2,
+      gravity:.04,glitter:true
+    });
+  }
+
+  if(soundEnabled){
+    const audio=document.getElementById("explosion");
+    audio.currentTime=0;
+    audio.play().catch(()=>{});
+  }
+}
+
+function animate(){
+  ctx.fillStyle="rgba(0,0,0,.19)";
+  ctx.fillRect(0,0,W,H);
+
+  rockets.forEach((r,i)=>{
+    r.trail.push({x:r.x,y:r.y});
+    if(r.trail.length>12)r.trail.shift();
+
+    ctx.beginPath();
+    ctx.moveTo(r.x,r.y);
+    r.trail.forEach(p=>ctx.lineTo(p.x,p.y));
+    ctx.strokeStyle="#ffda75";
+    ctx.lineWidth=2;
+    ctx.stroke();
+
+    r.x+=r.vx;
+    r.y+=r.vy;
+    r.vy+=.12;
+
+    if(r.y<=r.target || r.vy>=0){
+      burst(r.x,r.y);
+      rockets.splice(i,1);
+    }
+  });
+
+  particles.forEach((p,i)=>{
+    p.vy+=p.gravity;
+    p.x+=p.vx;
+    p.y+=p.vy;
+    p.vx*=.985;
+    p.vy*=.985;
+    p.life-=1/p.maxLife;
+
+    ctx.globalAlpha=Math.max(0,p.life);
+    ctx.fillStyle=p.color;
+    ctx.shadowBlur=p.glitter?12:5;
+    ctx.shadowColor=p.color;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fill();
+
+    if(p.life<=0)particles.splice(i,1);
+  });
+
+  ctx.globalAlpha=1;
+  ctx.shadowBlur=0;
+  requestAnimationFrame(animate);
+}
+animate();
+
+// RANDOM FIREWORKS
+setInterval(()=>{
+  if(Math.random()>.35)launchRocket();
+},1100);
+
+// GRAND FINALE
+let finaleRunning=false;
+function startFinale(){
+  if(finaleRunning)return;
+  finaleRunning=true;
+
+  if(soundEnabled){
+    const audio=document.getElementById("finale");
+    audio.currentTime=0;
+    audio.play().catch(()=>{});
+  }
+
+  let count=0;
+  const interval=setInterval(()=>{
+    launchRocket();
+    launchRocket();
+    count++;
+    if(count>=9){
+      clearInterval(interval);
+      finaleRunning=false;
+    }
+  },400);
+
+  document.getElementById("message").innerText=
+  "LET THE CELEBRATION BEGIN! 🎆👑";
+}
+</script>
+</body>
+</html>
